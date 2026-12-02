@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { seedFor } from './seed'
 import { applyRating, emptyProg, isDue } from './srs'
 import { TOC_ENTRIES, isTocUnit, tocEntry, tocTitle } from './toc'
 import type { Prog, Rating, Sentence, Settings, Source, State, Unit } from './types'
@@ -31,32 +32,16 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'auto',
 }
 
-/** 처음부터 들어 있는 예시 문장. 책 목차의 해당 유닛에 넣어 둔다. */
-const SAMPLE_SENTENCES: Record<string, Sentence[]> = {
-  g001: [
-    { id: '1a', ko: '나는 지금 영어를 공부하고 있어요.', en: 'I am studying English now.' },
-    { id: '1b', ko: '그녀는 음악을 듣고 있어요.', en: 'She is listening to music.' },
-    { id: '1c', ko: '비가 오고 있어요.', en: 'It is raining.' },
-    { id: '1d', ko: '그들은 공원에서 달리고 있어요.', en: 'They are running in the park.' },
-  ],
-  g005: [
-    { id: '2a', ko: '나는 어제 영화를 봤어요.', en: 'I watched a movie yesterday.' },
-    { id: '2b', ko: '그는 아침을 먹었어요.', en: 'He ate breakfast.' },
-    { id: '2c', ko: '우리는 파티에 갔어요.', en: 'We went to the party.' },
-  ],
-  g022: [
-    { id: '3a', ko: '나는 내일 친구를 만날 거예요.', en: 'I will meet my friend tomorrow.' },
-    { id: '3b', ko: '그녀는 의사가 될 거예요.', en: 'She is going to be a doctor.' },
-    { id: '3c', ko: '날씨가 맑을 거예요.', en: 'It will be sunny.' },
-  ],
-}
+const sameSentences = (a: Sentence[], b: Sentence[]) =>
+  a === b || (a.length === b.length && a.every((x, i) => x.id === b[i].id && x.en === b[i].en && x.ko === b[i].ko))
 
 /** 목차를 넣기 전 버전에 있던 샘플 유닛 */
 const LEGACY_SAMPLE_IDS = ['u1', 'u2', 'u3']
 
 /**
- * 책 목차의 유닛 142개가 항상 있도록 채운다.
- * - 아직 손대지 않은 유닛(updatedAt 0)은 모든 기기에서 내용이 같으므로 동기화로 올리지 않는다.
+ * 책 목차의 유닛 142개가 기본 예문과 함께 항상 있도록 채운다.
+ * - 아직 손대지 않은 유닛(updatedAt 0)은 모든 기기에서 내용이 같으므로 저장하거나 동기화로 올리지 않는다.
+ * - 한 번이라도 고친 유닛은 사용자의 것이므로 건드리지 않는다.
  * - 예전 샘플 유닛은 손대지 않았으면 지운다. 고친 적이 있으면 '내가 만든 유닛'으로 남는다.
  */
 export function withToc(s: State): State {
@@ -67,11 +52,16 @@ export function withToc(s: State): State {
   for (const e of TOC_ENTRIES) {
     const title = tocTitle(e.num, e.title)
     const prev = units[e.id]
+    const seed = seedFor(e.id)
     if (!prev) {
-      units[e.id] = { id: e.id, title, order: e.num, updatedAt: 0, sentences: SAMPLE_SENTENCES[e.id] ?? [] }
+      units[e.id] = { id: e.id, title, order: e.num, updatedAt: 0, sentences: seed }
       changed = true
-    } else if (prev.updatedAt === 0 && (prev.title !== title || prev.order !== e.num)) {
-      units[e.id] = { ...prev, title, order: e.num }
+    } else if (
+      prev.updatedAt === 0 &&
+      (prev.title !== title || prev.order !== e.num || !sameSentences(prev.sentences, seed))
+    ) {
+      // 손대지 않은 유닛은 앱에 들어 있는 최신 제목·예문을 따라간다.
+      units[e.id] = { ...prev, title, order: e.num, sentences: seed }
       changed = true
     }
   }
@@ -125,7 +115,11 @@ function persist() {
   clearTimeout(saveTimer)
   saveTimer = undefined
   try {
-    localStorage.setItem(KEY, JSON.stringify(state))
+    // 손대지 않은 책 유닛은 앱을 열 때 다시 만들어지므로 저장하지 않는다 (저장 용량과 시간을 아낀다).
+    const units = Object.fromEntries(
+      Object.entries(state.units).filter(([id, u]) => !(u.updatedAt === 0 && isTocUnit(id))),
+    )
+    localStorage.setItem(KEY, JSON.stringify({ ...state, units }))
   } catch {
     /* 저장 공간 부족 등은 조용히 넘긴다 */
   }
@@ -295,8 +289,8 @@ export function setLast(src: Source) {
 // ───────── 백업 ─────────
 
 export function exportBackup(): string {
-  // 비어 있는 책 유닛은 어느 기기에나 있으므로 백업에는 내용이 있는 유닛만 담는다.
-  const units = unitList(state).filter((u) => u.sentences.length > 0 || !isTocUnit(u.id))
+  // 손대지 않은 책 유닛은 어느 기기에나 똑같이 있으므로 백업에는 고치거나 직접 만든 유닛만 담는다.
+  const units = unitList(state).filter((u) => u.updatedAt > 0 || !isTocUnit(u.id))
   return JSON.stringify({ app: 'giu', version: 3, units, prog: state.prog }, null, 2)
 }
 

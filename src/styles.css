@@ -786,6 +786,9 @@ textarea.input {
 }
 
 .sent {
+  /* 전체 문장 목록처럼 수천 줄일 때 화면에 보이는 줄만 그리게 한다. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
   display: flex;
   align-items: stretch;
   border-bottom: 1px solid var(--border);

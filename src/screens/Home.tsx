@@ -67,13 +67,15 @@ export function Home() {
   const custom = units.filter((u) => !tocEntry(u.id))
   if (custom.length) groups.push({ id: CUSTOM, title: '내가 만든 유닛', ko: '', units: custom })
 
-  const filled = (g: Group) => g.units.filter((u) => u.sentences.length > 0).length
-  const bookUnits = units.length - custom.length
-  const bookFilled = units.filter((u) => tocEntry(u.id) && u.sentences.length > 0).length
+  const total = (g: Group) => g.units.reduce((n, u) => n + u.sentences.length, 0)
+  const learned = (g: Group) =>
+    g.units.reduce((n, u) => n + u.sentences.filter((x) => isLearned(st.prog[x.id])).length, 0)
+  const learnedAll = rows.filter((r) => isLearned(st.prog[r.s.id])).length
 
-  // 따로 펼치거나 접은 적이 없으면, 문장이 들어 있는 영역만 펼쳐 둔다.
-  const auto = groups.filter((g) => filled(g) > 0 || g.id === CUSTOM).map((g) => g.id)
-  const open = st.settings.openSections ?? (auto.length ? auto : [TOC[0].id])
+  // 따로 펼치거나 접은 적이 없으면, 마지막으로 공부한 유닛이 있는 영역(없으면 첫 영역)만 펼쳐 둔다.
+  const lastUnit = playingUnit ?? (st.last?.kind === 'unit' ? st.last.unitId : undefined)
+  const lastGroup = groups.find((g) => g.units.some((u) => u.id === lastUnit))
+  const open = st.settings.openSections ?? [lastGroup?.id ?? TOC[0].id]
   const toggle = (id: string) =>
     setSettings({ openSections: open.includes(id) ? open.filter((x) => x !== id) : [...open, id] })
 
@@ -120,7 +122,7 @@ export function Home() {
       <h2 className="section-title">
         Intermediate 목차{' '}
         <small>
-          문장 넣은 유닛 {bookFilled}/{bookUnits}
+          익힌 문장 {learnedAll.toLocaleString()}/{rows.length.toLocaleString()}
         </small>
       </h2>
 
@@ -137,7 +139,7 @@ export function Home() {
                 {g.ko && <small>{g.ko}</small>}
               </span>
               <span className="sec-count">
-                {filled(g)}/{g.units.length}
+                {learned(g)}/{total(g)}
               </span>
             </button>
             {isOpen && (

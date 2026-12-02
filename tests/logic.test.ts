@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parsePairs } from '../src/lib/parse'
 import { applyRating, isDue, isLearned } from '../src/lib/srs'
 import { DEFAULT_SETTINGS, unitList, withToc } from '../src/lib/store'
+import { SEED } from '../src/lib/seed'
 import { TOC, TOC_ENTRIES } from '../src/lib/toc'
 import type { State } from '../src/lib/types'
 
@@ -122,8 +123,8 @@ describe('book table of contents', () => {
     expect(list).toHaveLength(142)
     expect(list[0].title).toBe('Unit 1 · Present Continuous (I am doing)')
     expect(list[26].title).toBe('Unit 27 · must and can’t')
-    expect(list[0].sentences).toHaveLength(4)
-    expect(list[1].sentences).toHaveLength(0)
+    expect(list.every((u) => u.sentences.length === 20)).toBe(true)
+    expect(list[0].sentences[0].id).toBe('g001-01')
     expect(s.sync.dirtyUnits).toEqual([])
   })
 
@@ -143,5 +144,41 @@ describe('book table of contents', () => {
     expect(list).toHaveLength(144)
     expect(list.slice(-2).map((u) => u.title)).toEqual(['내가 고친 유닛', '회화 표현'])
     expect(withToc(s)).toBe(s) // 다시 돌려도 바뀌는 것이 없다
+  })
+})
+
+describe('built-in example sentences', () => {
+  const HANGUL = /[ㄱ-ㆎ가-힣]/
+
+  it('has exactly 20 pairs for every book unit and nothing else', () => {
+    expect(Object.keys(SEED).sort()).toEqual(TOC_ENTRIES.map((e) => e.id))
+    for (const e of TOC_ENTRIES) expect(SEED[e.id], e.id).toHaveLength(20)
+  })
+
+  it('keeps English and Korean on the right sides, with unique ids', () => {
+    const all = Object.values(SEED).flat()
+    expect(all).toHaveLength(142 * 20)
+    expect(new Set(all.map((x) => x.id)).size).toBe(all.length)
+    for (const x of all) {
+      expect(HANGUL.test(x.en), x.id).toBe(false)
+      expect(/[A-Za-z]/.test(x.en), x.id).toBe(true)
+      expect(HANGUL.test(x.ko), x.id).toBe(true)
+    }
+  })
+
+  it('refreshes untouched units to the current examples but leaves edited ones alone', () => {
+    const start = withToc({
+      units: {
+        g002: { id: 'g002', title: 'old title', order: 2, updatedAt: 0, sentences: [] },
+        g003: { id: 'g003', title: 'Unit 3 · mine', order: 3, updatedAt: 42, sentences: [{ id: 'm', ko: '내 문장', en: 'My own.' }] },
+      },
+      prog: {},
+      settings: { ...DEFAULT_SETTINGS },
+      sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
+      last: null,
+    })
+    expect(start.units.g002.sentences).toHaveLength(20)
+    expect(start.units.g002.title).toBe('Unit 2 · Simple Present (I do)')
+    expect(start.units.g003.sentences).toEqual([{ id: 'm', ko: '내 문장', en: 'My own.' }])
   })
 })
