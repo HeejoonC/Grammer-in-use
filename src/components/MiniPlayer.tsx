@@ -42,13 +42,24 @@ export function MiniPlayer() {
   const waiting = p.status !== 'idle' && (p.phase === 'think' || p.phase === 'repeat')
   const gap = useGap(waiting && p.status === 'playing')
 
-  const source = p.source ?? st.last
-  const label = source ? sourceLabel(st, source) : '재생할 유닛을 고르세요'
+  const lecture = p.lecture
+  const source: Source | null = lecture ? { kind: 'unit', unitId: lecture.unitId } : (p.source ?? st.last)
   const active = p.status !== 'idle'
-  const position = p.queue.length ? `${p.index + 1}/${p.queue.length}` : ''
+  const label = lecture
+    ? `강의 · ${st.units[lecture.unitId]?.title ?? ''}`
+    : source
+      ? sourceLabel(st, source)
+      : '재생할 유닛을 고르세요'
+  const position = lecture
+    ? `${lecture.point + 1}/${lecture.total}`
+    : p.queue.length
+      ? `${p.index + 1}/${p.queue.length}`
+      : ''
+  const canJump = !!lecture || p.queue.length > 0
 
   let status = ''
   if (p.status === 'paused') status = '일시정지'
+  else if (lecture) status = p.phase === 'en' ? '예문' : '설명'
   else if (active && p.phase) {
     status = PHASE_TEXT[p.phase]
     if (gap && waiting) status += ` ${Math.max(0, Math.ceil(gap.total - gap.elapsed))}초`
@@ -71,13 +82,13 @@ export function MiniPlayer() {
         </span>
       </button>
       <div className="player-controls">
-        <button className="icon-btn" onClick={() => jump(-1)} disabled={!p.queue.length} aria-label="이전 문장">
+        <button className="icon-btn" onClick={() => jump(-1)} disabled={!canJump} aria-label="이전">
           <IconPrev />
         </button>
         <button className="play-btn" onClick={toggle} aria-label={p.status === 'playing' ? '일시정지' : '재생'}>
           {p.status === 'playing' ? <IconPause size={28} /> : <IconPlay size={28} />}
         </button>
-        <button className="icon-btn" onClick={() => jump(1)} disabled={!p.queue.length} aria-label="다음 문장">
+        <button className="icon-btn" onClick={() => jump(1)} disabled={!canJump} aria-label="다음">
           <IconNext />
         </button>
         {active ? (

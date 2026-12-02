@@ -1,0 +1,313 @@
+{
+  "g001": {
+    "summary": "지금 하고 있는 일은 be동사 뒤에 ing를 붙여요",
+    "points": [
+      { "type": "rule", "ko": "지금 이 순간 하고 있는 일은 be동사 뒤에 동사 ing를 붙여서 말해요.", "ex": ["I'm making dinner right now.", "She's talking on the phone."] },
+      { "type": "rule", "ko": "딱 이 순간이 아니어도 요즘 하고 있는 일이면 현재진행형을 써요.", "ex": ["I'm reading a really good book these days."] },
+      { "type": "rule", "ko": "점점 달라지고 있는 상황도 현재진행형으로 말해요. get이나 grow 같은 동사와 자주 써요.", "ex": ["Your English is getting better.", "It's getting dark outside."] },
+      { "type": "mistake", "ko": "be동사를 빼고 ing만 말하기 쉬워요. am, is, are가 꼭 있어야 해요.", "wrong": "I watching TV now.", "right": "I'm watching TV now." },
+      { "type": "compare", "ko": "지금 뭐 하냐고 물을 때는 진행형으로 물어요. 단순현재로 물으면 직업이 뭐냐는 뜻이 돼요.", "ex": ["What are you doing?", "What do you do?"] },
+      { "type": "tip", "ko": "회화에서는 I am이라고 또박또박 말하지 않고 I'm, he's, they're처럼 줄여서 말해요.", "ex": ["We're having lunch right now.", "I'm not working today."] }
+    ]
+  },
+  "g002": {
+    "summary": "늘 하는 일과 변하지 않는 사실은 단순현재로 말해요",
+    "points": [
+      { "type": "rule", "ko": "습관처럼 반복하는 일이나 일반적인 사실은 단순현재로 말해요.", "ex": ["I drink coffee every morning.", "The store opens at nine."] },
+      { "type": "rule", "ko": "주어가 he, she, it이면 동사 끝에 s를 붙여요.", "ex": ["My sister lives in Seattle.", "He works from home."] },
+      { "type": "rule", "ko": "의문문과 부정문은 do나 does로 만들고, 뒤의 동사는 원형 그대로 써요.", "ex": ["Does he work on weekends?", "I don't eat meat."] },
+      { "type": "mistake", "ko": "does나 doesn't를 쓰고 나서 동사에 또 s를 붙이기 쉬워요. 뒤에는 동사원형이 와요.", "wrong": "She doesn't likes coffee.", "right": "She doesn't like coffee." },
+      { "type": "compare", "ko": "평소에 늘 하는 일은 단순현재, 지금 이 순간 하고 있는 일은 현재진행형이에요.", "ex": ["He cooks dinner every day.", "He's cooking dinner right now."] },
+      { "type": "tip", "ko": "약속하거나 동의할 때는 진행형으로 말하지 않아요. I promise, I agree처럼 단순현재로 짧게 말해요.", "ex": ["I promise I'll call you.", "I agree with you."] }
+    ]
+  },
+  "g003": {
+    "summary": "지금 잠깐 하는 일은 진행형, 늘 하는 일은 단순현재",
+    "points": [
+      { "type": "rule", "ko": "말하는 지금 진행 중이고 아직 끝나지 않은 일은 현재진행형으로 말해요.", "ex": ["It's raining pretty hard right now."] },
+      { "type": "rule", "ko": "일반적인 사실이나 되풀이되는 일은 단순현재로 말해요.", "ex": ["It rains a lot here in the summer."] },
+      { "type": "compare", "ko": "잠깐 동안만 그런 상황은 진행형, 오래 계속되는 상황은 단순현재로 말해요.", "ex": ["I'm staying with a friend this week.", "My parents live in Busan."] },
+      { "type": "mistake", "ko": "지금 일어나고 있는 일을 단순현재로 말하기 쉬워요. 지금 하는 중이면 진행형이에요.", "wrong": "Look, it rains outside.", "right": "Look, it's raining outside." },
+      { "type": "tip", "ko": "always를 진행형과 같이 쓰면 너무 자주 그래서 못마땅하다는 느낌이 돼요.", "ex": ["He's always complaining about something.", "You're always looking at your phone."] }
+    ]
+  },
+  "g004": {
+    "summary": "know, like, want 같은 상태 동사는 진행형으로 안 써요",
+    "points": [
+      { "type": "rule", "ko": "know, like, want, need, believe처럼 상태나 마음을 나타내는 동사는 진행형으로 쓰지 않아요.", "ex": ["I need a break.", "Do you understand what I mean?"] },
+      { "type": "rule", "ko": "think는 의견이 그렇다는 뜻이면 단순현재, 곰곰이 따져 보는 중이면 진행형이에요.", "ex": ["I think it's a good idea.", "I'm thinking about quitting my job."] },
+      { "type": "rule", "ko": "have는 가지고 있다는 뜻이면 진행형이 안 되지만, 먹거나 시간을 보낸다는 뜻이면 진행형이 돼요.", "ex": ["We have two cars.", "We're having a great time."] },
+      { "type": "mistake", "ko": "우리말로 알고 있어요, 원하고 있어요라고 해서 진행형을 쓰기 쉬워요. 영어는 단순현재예요.", "wrong": "I'm knowing him very well.", "right": "I know him very well." },
+      { "type": "compare", "ko": "be동사 뒤에 being을 넣으면 원래 성격이 아니라 지금만 그렇게 군다는 뜻이에요.", "ex": ["He's a selfish person.", "He's being selfish today."] },
+      { "type": "tip", "ko": "지금 보이거나 들리는 것을 말할 때는 진행형을 쓰지 않고, 앞에 can을 붙여서 자주 말해요.", "ex": ["I can smell something burning.", "Can you hear me?"] }
+    ]
+  },
+  "g005": {
+    "summary": "끝난 과거의 일은 단순과거, 질문과 부정은 did로",
+    "points": [
+      { "type": "rule", "ko": "과거에 끝난 일은 동사에 ed를 붙여 말해요. went, saw, bought처럼 모양이 바뀌는 동사도 많아요.", "ex": ["We watched a movie last night.", "I bought this yesterday."] },
+      { "type": "rule", "ko": "의문문과 부정문은 did와 didn't로 만들고, 뒤의 동사는 원형으로 돌려놔요.", "ex": ["Did you sleep well?", "I didn't see your message."] },
+      { "type": "mistake", "ko": "did나 didn't 뒤에 과거형을 또 쓰기 쉬워요. 과거 표시는 did 하나면 충분해요.", "wrong": "I didn't went to work yesterday.", "right": "I didn't go to work yesterday." },
+      { "type": "compare", "ko": "형용사나 장소를 말할 때는 was나 were로 묻고, 동작을 물을 때는 did로 물어요.", "ex": ["Was the movie good?", "Did you like the movie?"] },
+      { "type": "tip", "ko": "회화에서는 주말이나 여행이 어땠는지 물을 때 How was로 시작하는 질문을 정말 자주 써요.", "ex": ["How was your weekend?", "What did you do?"] }
+    ]
+  },
+  "g006": {
+    "summary": "과거 어느 때 하던 중이던 일은 was, were 뒤에 ing",
+    "points": [
+      { "type": "rule", "ko": "과거의 어느 시점에 한창 하고 있던 일은 was나 were 뒤에 ing를 붙여요.", "ex": ["I was sleeping at midnight.", "What were you doing at ten last night?"] },
+      { "type": "rule", "ko": "무언가를 하던 도중에 다른 일이 일어났을 때, 하던 일은 과거진행형, 끼어든 일은 단순과거로 말해요.", "ex": ["I was cooking when you called.", "It started raining while we were walking home."] },
+      { "type": "compare", "ko": "when 앞뒤를 둘 다 단순과거로 말하면, 한 일이 일어난 다음에 다른 일을 했다는 뜻이에요.", "ex": ["When she arrived, we were having dinner.", "When she arrived, we had dinner."] },
+      { "type": "mistake", "ko": "know나 want 같은 상태 동사는 과거에도 진행형으로 쓰지 않아요. 단순과거로 말해요.", "wrong": "We were knowing each other in college.", "right": "We knew each other in college." },
+      { "type": "tip", "ko": "회화에서 이야기를 꺼낼 때 과거진행형으로 배경을 먼저 말해 주면 자연스러워요.", "ex": ["So I was driving home, and my phone rang."] }
+    ]
+  },
+  "g007": {
+    "summary": "과거에 일어난 일이 지금과 이어질 때 현재완료를 써요",
+    "points": [
+      { "type": "rule", "ko": "현재완료는 have나 has 뒤에 과거분사를 써요. 과거에 일어난 일의 결과가 지금 남아 있을 때 써요.", "ex": ["I've lost my wallet.", "The package has arrived."] },
+      { "type": "rule", "ko": "지금까지 살면서 해 본 경험을 말할 때도 써요. 한 번도 없으면 never를 넣어요.", "ex": ["I've been to Canada twice.", "I've never tried Indian food."] },
+      { "type": "compare", "ko": "gone to는 가서 지금 여기 없다는 뜻이고, been to는 갔다 온 적이 있다는 뜻이에요.", "ex": ["She's gone to Paris.", "She's been to Paris."] },
+      { "type": "mistake", "ko": "have 뒤에 과거형을 쓰기 쉬워요. seen, done, eaten 같은 과거분사가 와야 해요.", "wrong": "I've saw that movie.", "right": "I've seen that movie." },
+      { "type": "tip", "ko": "회화에서는 I have를 I've로, she has를 she's로 줄여 말해요. 부정은 haven't, hasn't예요.", "ex": ["We've met before.", "She hasn't changed at all."] }
+    ]
+  },
+  "g008": {
+    "summary": "just, already, yet과 경험 묻기, 끝난 때는 단순과거",
+    "points": [
+      { "type": "rule", "ko": "방금 한 일은 just, 벌써 한 일은 already, 아직 안 한 일은 yet과 함께 현재완료로 말해요.", "ex": ["I've just finished my homework.", "Have you eaten yet?"] },
+      { "type": "tip", "ko": "미국 회화에서는 just, already, yet을 단순과거와 같이 써도 아주 자연스러워요.", "ex": ["I just got home.", "Did you eat yet?"] },
+      { "type": "rule", "ko": "해 본 적 있는지는 Have you ever로 물어요. 처음 해 보는 일은 the first time 뒤에 현재완료를 써요.", "ex": ["Have you ever been to Japan?", "This is the first time I've tried sushi."] },
+      { "type": "compare", "ko": "경험이 있는지는 현재완료로 묻고, 그때 어땠는지 자세한 이야기는 단순과거로 이어 가요.", "ex": ["Have you ever tried kimchi?", "Did you like it?"] },
+      { "type": "mistake", "ko": "yesterday나 last week처럼 끝난 때를 말하면 현재완료를 쓸 수 없어요. 단순과거로 말해요.", "wrong": "I've seen him yesterday.", "right": "I saw him yesterday." }
+    ]
+  },
+  "g009": {
+    "summary": "전부터 지금까지 계속 해 온 일은 have been ing",
+    "points": [
+      { "type": "rule", "ko": "방금 전까지 한동안 하던 일의 흔적이 지금 남아 있을 때 have been 뒤에 ing를 써요.", "ex": ["I'm tired because I've been working all day."] },
+      { "type": "rule", "ko": "과거에 시작해서 지금도 계속하는 일에도 써요. 얼마나 오래 했는지와 자주 같이 말해요.", "ex": ["I've been waiting for an hour.", "How long have you been learning English?"] },
+      { "type": "rule", "ko": "한 번이 아니라 요즘 들어 되풀이해서 해 온 일에도 이 형태를 써요.", "ex": ["I've been going to the gym a lot lately."] },
+      { "type": "mistake", "ko": "지금도 하고 있다고 현재진행형에 since를 붙이면 틀려요. 언제부터인지 말하면 have been ing를 써요.", "wrong": "I'm waiting here since two o'clock.", "right": "I've been waiting here since two o'clock." },
+      { "type": "compare", "ko": "현재진행형은 지금 하는 중이라는 것만 말하고, have been ing는 전부터 지금까지 이어졌다는 걸 말해요.", "ex": ["It's raining right now.", "It's been raining since this morning."] },
+      { "type": "tip", "ko": "회화에서는 I've been, she's been처럼 줄여 말해요. 근황을 물을 때도 이 형태를 자주 써요.", "ex": ["What have you been doing lately?", "She's been working a lot."] }
+    ]
+  },
+  "g010": {
+    "summary": "have been ing는 해 온 과정, have done은 끝낸 결과",
+    "points": [
+      { "type": "rule", "ko": "have been ing는 그 일을 계속 해 왔다는 과정을 말해요. 다 끝났는지는 상관없어요.", "ex": ["My hands are dirty because I've been fixing my bike."] },
+      { "type": "rule", "ko": "have 뒤에 과거분사를 쓰면 그 일을 다 끝냈다는 결과를 말해요.", "ex": ["I've fixed my bike, so we can go."] },
+      { "type": "compare", "ko": "얼마나 오래 했는지는 have been ing로, 몇 개나 몇 번 했는지는 have 뒤에 과거분사로 말해요.", "ex": ["I've been writing emails all morning.", "I've written ten emails this morning."] },
+      { "type": "mistake", "ko": "know, like, believe 같은 상태 동사는 have been ing로 쓰지 않아요. have 뒤에 과거분사를 써요.", "wrong": "I've been knowing her for years.", "right": "I've known her for years." },
+      { "type": "tip", "ko": "회화에서 How long으로 물을 때는 have you been ing가, How many로 물을 때는 과거분사가 따라와요.", "ex": ["How long have you been watching this show?", "How many episodes have you watched?"] }
+    ]
+  },
+  "g011": {
+    "summary": "전부터 지금까지 이어진 일은 현재형 말고 현재완료로",
+    "points": [
+      { "type": "rule", "ko": "과거에 시작해서 지금까지 이어지는 일은 현재완료로 말해요. 기간을 말할 때 현재형을 쓰지 않아요.", "ex": ["We've been married for five years.", "I've known him since high school."] },
+      { "type": "rule", "ko": "얼마나 오래됐는지는 How long have you로 물어요.", "ex": ["How long have you had this car?", "How long have you been waiting?"] },
+      { "type": "mistake", "ko": "우리말로 십 년째 살아요라고 하니까 현재형을 쓰기 쉬워요. 기간을 말하면 현재완료로 바꿔요.", "wrong": "I live here for ten years.", "right": "I've lived here for ten years." },
+      { "type": "compare", "ko": "현재형은 지금 상태만 말하고, 현재완료는 언제부터 그랬는지까지 말해요.", "ex": ["He's in the hospital right now.", "He's been in the hospital since Monday."] },
+      { "type": "rule", "ko": "오랫동안 하지 않은 일은 haven't 뒤에 과거분사를 쓰고 기간을 붙여요.", "ex": ["I haven't seen her for months."] },
+      { "type": "tip", "ko": "live와 work는 have lived로 말해도, have been living으로 말해도 자연스럽고 뜻도 거의 같아요.", "ex": ["I've worked here for two years.", "I've been working here for two years."] }
+    ]
+  },
+  "g012": {
+    "summary": "for는 기간의 길이, since는 시작한 때를 말해요",
+    "points": [
+      { "type": "rule", "ko": "for 뒤에는 삼 년, 두 시간 같은 기간의 길이가 오고, since 뒤에는 시작한 시점이 와요.", "ex": ["I've worked here for three years.", "I've worked here since March."] },
+      { "type": "mistake", "ko": "since 뒤에 기간의 길이를 쓰는 실수가 많아요. 길이를 말할 때는 for를 써요.", "wrong": "I've lived here since five years.", "right": "I've lived here for five years." },
+      { "type": "rule", "ko": "all day나 all my life 앞에는 for를 붙이지 않고 그대로 말해요.", "ex": ["I've lived here all my life."] },
+      { "type": "compare", "ko": "When은 시작한 때를 묻는 거라 단순과거로, How long은 지금까지의 기간이라 현재완료로 물어요.", "ex": ["When did you move here?", "How long have you lived here?"] },
+      { "type": "rule", "ko": "얼마나 지났는지는 It's been 뒤에 기간을 말하고 since를 붙여서도 말해요.", "ex": ["It's been a long time since we talked."] },
+      { "type": "tip", "ko": "오랫동안 안 했다고 말할 때 미국 회화에서는 for 대신 in도 자주 써요.", "ex": ["I haven't eaten out in months."] }
+    ]
+  },
+  "g013": {
+    "summary": "끝난 때는 단순과거, 아직 안 끝난 기간은 현재완료",
+    "points": [
+      { "type": "rule", "ko": "yesterday, ago, last year처럼 이미 끝난 때를 말하면 현재완료가 아니라 단순과거를 써요.", "ex": ["I lost my keys yesterday.", "We moved here three years ago."] },
+      { "type": "rule", "ko": "today, this week, so far처럼 아직 안 끝난 기간에는 현재완료를 쓸 수 있어요.", "ex": ["I've had two meetings today.", "It hasn't rained this week."] },
+      { "type": "mistake", "ko": "When으로 묻는 건 끝난 때를 묻는 거라서 현재완료와 같이 쓸 수 없어요. did로 물어요.", "wrong": "When have you bought this phone?", "right": "When did you buy this phone?" },
+      { "type": "compare", "ko": "지금도 그렇다면 현재완료, 지금은 아니고 과거에 끝난 일이면 단순과거예요.", "ex": ["I've lived in Seoul for ten years.", "I lived in Seoul for ten years."] },
+      { "type": "compare", "ko": "this morning은 아직 오전일 때만 현재완료가 돼요. 오전이 지났으면 단순과거로 말해요.", "ex": ["I haven't had coffee this morning.", "I didn't have coffee this morning."] },
+      { "type": "tip", "ko": "회화에서는 lately나 recently를 넣어 근황을 묻고 답할 때 현재완료를 자주 써요.", "ex": ["Have you talked to Mina lately?", "I've been really busy recently."] }
+    ]
+  },
+  "g014": {
+    "summary": "과거의 어느 때보다 더 먼저 일어난 일은 과거완료",
+    "points": [
+      { "type": "rule", "ko": "과거 이야기를 하다가 그보다 더 먼저 일어난 일을 말할 때 had 뒤에 과거분사를 써요.", "ex": ["When I got there, she had already left.", "I was nervous because I'd never flown before."] },
+      { "type": "compare", "ko": "현재완료는 지금을 기준으로, 과거완료는 과거의 어느 때를 기준으로 그 전의 일을 말해요.", "ex": ["I'm not hungry because I've just eaten.", "I wasn't hungry because I'd just eaten."] },
+      { "type": "compare", "ko": "when과 같이 쓸 때 그 전에 이미 끝난 일이면 과거완료, 그다음에 일어난 일이면 단순과거예요.", "ex": ["When I arrived, the movie had started.", "When I arrived, the movie started."] },
+      { "type": "mistake", "ko": "그냥 오래전 일이라고 과거완료를 쓰면 틀려요. 기준이 되는 다른 과거가 없으면 단순과거예요.", "wrong": "I had met my wife ten years ago.", "right": "I met my wife ten years ago." },
+      { "type": "tip", "ko": "회화에서는 had를 줄여서 I'd, we'd, she'd처럼 말해요. would를 줄인 모양과 같으니 뒤의 과거분사로 구별해요.", "ex": ["I'd never seen snow before that trip."] }
+    ]
+  },
+  "g015": {
+    "summary": "과거의 그때까지 계속 하던 일은 had been ing",
+    "points": [
+      { "type": "rule", "ko": "과거의 어느 때 직전까지 한동안 계속 하던 일은 had been 뒤에 ing를 써요.", "ex": ["His eyes were red because he'd been crying."] },
+      { "type": "rule", "ko": "다른 일이 일어나기 전까지 얼마나 오래 했는지 말할 때도 써요.", "ex": ["We'd been waiting an hour when the bus came."] },
+      { "type": "compare", "ko": "have been ing는 지금까지, had been ing는 과거의 그때까지 계속된 일이에요.", "ex": ["I'm sleepy because I've been studying all night.", "I was sleepy because I'd been studying all night."] },
+      { "type": "compare", "ko": "was ing는 그 순간 하던 중이라는 뜻이고, had been ing는 그 전부터 해 왔다는 뜻이에요.", "ex": ["It was raining when I left.", "It had been raining, so the roads were wet."] },
+      { "type": "mistake", "ko": "과거 이야기인데 have been ing를 쓰기 쉬워요. 기준이 과거면 have를 had로 바꿔야 해요.", "wrong": "I was tired because I have been driving all day.", "right": "I was tired because I had been driving all day." },
+      { "type": "tip", "ko": "회화에서는 had를 줄여서 I'd been, they'd been처럼 말해요. had가 거의 안 들리니 been을 잘 들어 보세요.", "ex": ["They'd been dating for years before they got married."] }
+    ]
+  },
+  "g016": {
+    "summary": "가지고 있다는 have와 have got, 동작의 have",
+    "points": [
+      { "type": "rule", "ko": "가지고 있다는 뜻으로 have를 써요. 물건뿐 아니라 가족이나 아픈 증상에도 써요.", "ex": ["I have two brothers.", "She has a bad cold."] },
+      { "type": "rule", "ko": "가지고 있다는 뜻의 have는 의문문과 부정문을 do로 만들어요.", "ex": ["Do you have a minute?", "I don't have any cash."] },
+      { "type": "compare", "ko": "have got도 같은 뜻이에요. 다만 과거에는 쓰지 않아서, 과거는 그냥 had로 말해요.", "ex": ["I've got a headache.", "I had a headache yesterday."] },
+      { "type": "rule", "ko": "밥을 먹거나 시간을 보낸다는 동작의 have는 진행형이 되지만, have got으로 바꿀 수 없어요.", "ex": ["We're having dinner right now.", "Did you have a good time?"] },
+      { "type": "mistake", "ko": "have 뒤에 바로 not을 붙여 부정하면 미국 영어에서는 어색해요. don't have로 말해요.", "wrong": "I haven't any money.", "right": "I don't have any money." },
+      { "type": "tip", "ko": "미국 회화에서는 Do you have로 묻는 게 가장 흔하고, I've got은 편한 말투에서 자주 들려요.", "ex": ["Do you have any questions?", "I've got an idea."] }
+    ]
+  },
+  "g017": {
+    "summary": "예전엔 그랬지만 지금은 아닌 일은 used to",
+    "points": [
+      { "type": "rule", "ko": "예전에는 늘 했지만 지금은 안 하는 일을 used to 뒤에 동사원형을 붙여 말해요.", "ex": ["I used to play soccer every weekend."] },
+      { "type": "rule", "ko": "되풀이하던 습관뿐 아니라, 예전에는 그랬지만 지금은 아닌 상태에도 써요.", "ex": ["This building used to be a movie theater.", "She used to have long hair."] },
+      { "type": "rule", "ko": "의문문과 부정문은 did로 만드니까 끝의 d를 빼고 use to로 써요.", "ex": ["Did you use to live here?", "I didn't use to like coffee."] },
+      { "type": "mistake", "ko": "지금의 습관에는 used to를 쓸 수 없어요. 과거에만 쓰는 말이라서 지금 습관은 usually로 말해요.", "wrong": "I use to get up early these days.", "right": "I usually get up early these days." },
+      { "type": "compare", "ko": "얼마 동안이었는지나 몇 번이었는지 말할 때는 used to 대신 단순과거를 써요.", "ex": ["I used to live in Busan.", "I lived in Busan for two years."] },
+      { "type": "tip", "ko": "발음은 유즈드 투가 아니라 유스 투에 가까워요. 뒤에 but now를 붙여 지금과 비교하면 자연스러워요.", "ex": ["I used to hate vegetables, but now I love them."] }
+    ]
+  },
+  "g018": {
+    "summary": "이미 잡힌 약속은 현재진행형, 시간표는 단순현재",
+    "points": [
+      { "type": "rule", "ko": "누구와 언제 하기로 이미 정해 놓은 약속이나 계획은 현재진행형으로 말해요.", "ex": ["I'm meeting Jisu for lunch tomorrow.", "We're flying to Jeju on Friday."] },
+      { "type": "rule", "ko": "기차 시간이나 영화 시작 시간처럼 시간표로 정해진 일은 단순현재로 말해요.", "ex": ["The train leaves at seven tomorrow morning.", "What time does the movie start?"] },
+      { "type": "mistake", "ko": "내가 잡은 개인적인 약속을 단순현재로 말하면 어색해요. 진행형으로 말해요.", "wrong": "I meet my friend tomorrow night.", "right": "I'm meeting my friend tomorrow night." },
+      { "type": "compare", "ko": "이미 정해 놓은 약속에는 will이 어울리지 않아요. will은 지금 막 정하는 일에 써요.", "ex": ["I'm seeing the dentist on Monday.", "Hold on, I'll check my calendar."] },
+      { "type": "tip", "ko": "회화에서 상대의 계획을 물을 때 What are you doing 뒤에 때를 붙여서 정말 자주 물어요.", "ex": ["What are you doing this weekend?", "Are you doing anything Saturday night?"] }
+    ]
+  },
+  "g019": {
+    "summary": "이미 마음먹은 일과 곧 일어날 게 보이는 일은 going to",
+    "points": [
+      { "type": "rule", "ko": "이미 하기로 마음먹은 일은 be going to 뒤에 동사원형을 붙여 말해요.", "ex": ["I'm going to clean my room today.", "Are you going to invite Kevin?"] },
+      { "type": "rule", "ko": "지금 상황을 보니 곧 일어날 게 뻔한 일도 going to로 말해요.", "ex": ["Hurry up, we're going to be late.", "Watch out, you're going to fall!"] },
+      { "type": "rule", "ko": "하려고 했지만 결국 안 한 일은 was going to로 말해요.", "ex": ["I was going to call you, but I forgot."] },
+      { "type": "compare", "ko": "현재진행형은 시간과 상대까지 정해 놓은 약속이고, going to는 하려고 마음먹은 일이에요.", "ex": ["I'm meeting Tom at six.", "I'm going to call Tom later."] },
+      { "type": "mistake", "ko": "be동사를 빼먹는 실수가 많아요. going to 앞에는 am, is, are가 꼭 있어야 해요.", "wrong": "I going to study tonight.", "right": "I'm going to study tonight." },
+      { "type": "tip", "ko": "회화에서는 going to를 gonna로 줄여서 발음하는 경우가 아주 많아요. 글로 쓸 때는 going to로 써요.", "ex": ["I'm gonna grab some coffee."] }
+    ]
+  },
+  "g020": {
+    "summary": "말하는 그 순간에 정한 일, 제안과 약속은 will",
+    "points": [
+      { "type": "rule", "ko": "말하는 그 자리에서 방금 하기로 정한 일은 will로 말해요. 보통 I'll로 줄여요.", "ex": ["Hold on, I'll get the door.", "I think I'll stay home tonight."] },
+      { "type": "rule", "ko": "도와주겠다고 나서거나 약속할 때도 will을 써요.", "ex": ["I'll help you with that.", "I won't tell anyone, I promise."] },
+      { "type": "rule", "ko": "won't는 하지 않겠다고 버티는 뜻으로도 써요. 부탁할 때는 Will you로 물을 수 있어요.", "ex": ["He won't listen to me.", "Will you please turn that down?"] },
+      { "type": "mistake", "ko": "그 자리에서 정한 일을 단순현재로 말하기 쉬워요. 우리말 할게요는 I'll로 말해요.", "wrong": "Don't worry, I help you.", "right": "Don't worry, I'll help you." },
+      { "type": "compare", "ko": "안 할 것 같다고 말할 때는 I think I won't보다 I don't think I'll이 자연스러워요.", "ex": ["I don't think I'll go out tonight."] },
+      { "type": "tip", "ko": "식당에서 주문하거나 전화를 내가 받겠다고 할 때처럼, 일상에서 I'll로 시작하는 말을 정말 자주 써요.", "ex": ["I'll have the chicken salad.", "I'll get it."] }
+    ]
+  },
+  "g021": {
+    "summary": "앞으로 그럴 거라는 예측과 미래의 사실은 will",
+    "points": [
+      { "type": "rule", "ko": "앞으로 그럴 거라고 예측하거나 미래의 사실을 말할 때 will을 써요. 부정은 won't예요.", "ex": ["You'll love this place.", "It won't take long."] },
+      { "type": "rule", "ko": "probably, I think, I'm sure, I bet 같은 말과 함께 자주 써요.", "ex": ["I'll probably be home late.", "I bet she'll say yes."] },
+      { "type": "rule", "ko": "앞으로 어떻게 될지 궁금할 때는 I wonder 뒤에 will을 써서 말해요.", "ex": ["I wonder what will happen next."] },
+      { "type": "mistake", "ko": "probably는 will 뒤에 오지만, won't와 쓸 때는 앞에 와요. 순서를 바꾸면 어색해요.", "wrong": "She won't probably come tonight.", "right": "She probably won't come tonight." },
+      { "type": "compare", "ko": "I think 뒤에는 will을 쓰지만, I hope 뒤에는 보통 현재형을 써요.", "ex": ["I think it'll rain tomorrow.", "I hope it doesn't rain tomorrow."] },
+      { "type": "tip", "ko": "제안할 때 Shall we도 쓰지만, 미국 회화에서는 Should I나 Should we가 훨씬 흔해요.", "ex": ["Shall we go?", "Should I open the window?"] }
+    ]
+  },
+  "g022": {
+    "summary": "방금 정했으면 will, 이미 정해 뒀으면 going to",
+    "points": [
+      { "type": "rule", "ko": "말하는 순간에 새로 정한 일은 will로 말해요.", "ex": ["Okay, I'll buy some on my way home."] },
+      { "type": "rule", "ko": "말하기 전에 이미 하기로 정해 둔 일은 going to로 말해요.", "ex": ["I'm going to buy some after work."] },
+      { "type": "rule", "ko": "지금 눈에 보이는 근거가 있어서 곧 일어날 일은 going to로 말해요.", "ex": ["Look at the sky, it's going to rain."] },
+      { "type": "compare", "ko": "근거 없이 그냥 그럴 것 같다고 생각하는 예측은 will과 going to 둘 다 쓸 수 있어요.", "ex": ["I think she'll like it.", "I think she's going to like it."] },
+      { "type": "mistake", "ko": "이미 세워 둔 계획을 will로 말하면 방금 정한 것처럼 들려요. 계획은 going to로 말해요.", "wrong": "I bought paint because I will paint my room.", "right": "I bought paint because I'm going to paint my room." },
+      { "type": "tip", "ko": "I will이라고 풀어서 말하면 꼭 하겠다고 힘주는 느낌이라서, 평소에는 I'll로 줄여 말해요.", "ex": ["I'll text you later.", "I will finish it, I promise."] }
+    ]
+  },
+  "g023": {
+    "summary": "미래 그때 하고 있을 일과 그때까지 끝나 있을 일",
+    "points": [
+      { "type": "rule", "ko": "미래의 어느 때에 한창 하고 있을 일은 will be 뒤에 ing를 써요.", "ex": ["At ten tomorrow, I'll be taking my exam."] },
+      { "type": "rule", "ko": "이미 예정되어 있어서 자연스럽게 하게 될 일에도 will be ing를 써요.", "ex": ["I'll be passing the store on my way home."] },
+      { "type": "rule", "ko": "미래의 어느 때까지 이미 끝나 있을 일은 will have 뒤에 과거분사를 써요. by와 자주 같이 써요.", "ex": ["I'll have finished the report by Friday.", "By the time you arrive, we'll have eaten."] },
+      { "type": "compare", "ko": "will be ing는 그때 하는 중이라는 뜻이고, will have 과거분사는 그때 이미 끝났다는 뜻이에요.", "ex": ["At eight, we'll be having dinner.", "By nine, we'll have finished dinner."] },
+      { "type": "mistake", "ko": "언제까지 끝낸다고 할 때 until을 쓰는 실수가 많아요. 기한을 말할 때는 by를 써요.", "wrong": "I'll have finished it until Friday.", "right": "I'll have finished it by Friday." },
+      { "type": "tip", "ko": "will be ing로 물으면 상대의 계획을 캐묻지 않고 부드럽게 묻는 느낌이 돼요.", "ex": ["Will you be joining us for dinner?"] }
+    ]
+  },
+  "g024": {
+    "summary": "when이나 if 뒤에서는 미래 일도 현재형으로 말해요",
+    "points": [
+      { "type": "rule", "ko": "when, after, before, until, as soon as로 두 문장을 이을 때, 그 뒤에서는 미래 일도 will 없이 현재형을 써요.", "ex": ["I'll call you when I get home.", "Wait here until I come back."] },
+      { "type": "rule", "ko": "한 가지 일이 완전히 끝난 다음이라는 걸 분명히 할 때는 현재완료를 써요.", "ex": ["You can watch TV after you've finished dinner."] },
+      { "type": "rule", "ko": "만약이라는 뜻의 if 뒤에서도 미래의 일은 현재형으로 말해요.", "ex": ["If it rains tomorrow, I'll stay home."] },
+      { "type": "mistake", "ko": "우리말로 도착할 때라고 하니까 when 뒤에 will을 넣기 쉬워요. 여기서는 현재형을 써요.", "wrong": "I'll text you when I will arrive.", "right": "I'll text you when I arrive." },
+      { "type": "compare", "ko": "when은 반드시 일어날 일에, if는 일어날지 안 일어날지 모르는 일에 써요.", "ex": ["I'll tell him when I see him.", "I'll tell him if I see him."] },
+      { "type": "tip", "ko": "회화에서는 하자마자 바로 알려 주겠다고 약속할 때 as soon as를 자주 써요.", "ex": ["I'll let you know as soon as I hear anything."] }
+    ]
+  },
+  "g025": {
+    "summary": "할 수 있다는 can, 과거는 could와 was able to",
+    "points": [
+      { "type": "rule", "ko": "할 수 있는 능력이나 가능한 일은 can으로 말하고, 부정은 can't예요.", "ex": ["I can speak a little Spanish.", "I can't find my keys."] },
+      { "type": "rule", "ko": "can은 현재형과 과거형 could뿐이라서, 다른 조동사나 현재완료 뒤에서는 be able to를 써요.", "ex": ["I haven't been able to sleep lately.", "I might be able to help you."] },
+      { "type": "compare", "ko": "예전에 늘 할 줄 알았던 능력은 could로, 어느 한 번 실제로 해낸 일은 was able to나 managed to로 말해요.", "ex": ["I could run fast as a kid.", "I was able to catch the last train."] },
+      { "type": "mistake", "ko": "어느 한 번 해낸 일에 could를 쓰는 실수가 많아요. 해냈다는 뜻이면 was able to를 써요.", "wrong": "I could get tickets for the concert yesterday.", "right": "I was able to get tickets for the concert yesterday." },
+      { "type": "rule", "ko": "못 했다는 부정은 늘 그랬든 그날 한 번이든 couldn't로 말할 수 있어요.", "ex": ["I looked everywhere, but I couldn't find it."] },
+      { "type": "tip", "ko": "can은 약하고 짧게, can't는 힘을 줘서 발음해요. 미국 영어에서는 can't 끝의 t가 잘 안 들려요.", "ex": ["I can do it.", "I can't do it."] }
+    ]
+  },
+  "g026": {
+    "summary": "could는 할 수도 있다는 말, could have는 안 한 일",
+    "points": [
+      { "type": "rule", "ko": "could가 과거 뜻이 아닐 때도 많아요. 이렇게 하면 어떠냐고 제안하거나 그럴 수도 있다고 추측할 때 써요.", "ex": ["We could order pizza tonight.", "He could be stuck in traffic."] },
+      { "type": "rule", "ko": "could have 뒤에 과거분사를 쓰면 할 수 있었는데 실제로는 안 했다는 뜻이에요.", "ex": ["We could have won that game.", "I could have taken the bus, but I walked."] },
+      { "type": "rule", "ko": "couldn't have는 하려고 해도 할 수 없었을 거라는 뜻이에요.", "ex": ["I couldn't have done it without you."] },
+      { "type": "compare", "ko": "제안할 때 can도 쓸 수 있지만, could가 덜 단정적이고 더 부드럽게 들려요.", "ex": ["We can take a taxi.", "We could take a taxi."] },
+      { "type": "mistake", "ko": "하지 않은 지난 일을 말하면서 have를 빼먹기 쉬워요. could 바로 뒤에 과거분사를 쓰면 안 돼요.", "wrong": "You could told me earlier.", "right": "You could have told me earlier." },
+      { "type": "tip", "ko": "회화에서는 could have를 could've로 줄여서 쿠더브처럼 발음해요. 아쉬움을 말할 때 자주 써요.", "ex": ["I could've helped you move."] }
+    ]
+  },
+  "g027": {
+    "summary": "틀림없이 그렇다는 must, 그럴 리 없다는 can't",
+    "points": [
+      { "type": "rule", "ko": "상황을 보고 틀림없이 그렇다고 확신할 때 must를 써요. 여기서는 해야 한다는 뜻이 아니에요.", "ex": ["You must be exhausted.", "She must know him pretty well."] },
+      { "type": "rule", "ko": "그럴 리가 없다고 확신할 때는 can't를 써요.", "ex": ["He can't be serious.", "That can't be her car."] },
+      { "type": "rule", "ko": "지난 일을 추측할 때는 must have 뒤에 과거분사를 써요. 그랬을 리 없다고 할 때는 couldn't have를 써요.", "ex": ["She must have forgotten our meeting.", "He couldn't have known about it."] },
+      { "type": "compare", "ko": "must not은 아마 아닌가 보다 하는 추측이고, can't는 절대 그럴 리 없다는 더 강한 말이에요.", "ex": ["She walks everywhere, so she must not have a car.", "That can't be true!"] },
+      { "type": "mistake", "ko": "지난 일인데 must be를 그대로 쓰기 쉬워요. 과거를 추측할 때는 must have been으로 바꿔요.", "wrong": "She must be tired last night.", "right": "She must have been tired last night." },
+      { "type": "tip", "ko": "회화에서는 공감할 때 You must be 뒤에 형용사를 붙여 자주 말해요. must have는 must've로 줄여요.", "ex": ["You must be so proud!", "It must've been hard."] }
+    ]
+  },
+  "g028": {
+    "summary": "지금 그럴지도 모른다는 추측은 may와 might",
+    "points": [
+      { "type": "rule", "ko": "확실하지는 않지만 그럴 수도 있다고 추측할 때 may나 might를 써요. 둘의 뜻 차이는 거의 없어요.", "ex": ["He might be in a meeting.", "She may know the answer."] },
+      { "type": "rule", "ko": "아닐 수도 있다고 할 때는 may나 might 뒤에 not을 붙여요.", "ex": ["He might not be home yet."] },
+      { "type": "rule", "ko": "지난 일의 추측은 might have 뒤에 과거분사를, 지금 하는 중일 거라는 추측은 might be 뒤에 ing를 써요.", "ex": ["I might have left it in the car.", "She might be sleeping right now."] },
+      { "type": "compare", "ko": "could도 비슷한 뜻이지만 부정은 달라요. might not은 아닐 수도 있다, couldn't는 그럴 리 없다는 뜻이에요.", "ex": ["He might not have seen your text.", "He couldn't have seen your text."] },
+      { "type": "mistake", "ko": "주어가 he나 she여도 might 뒤의 동사에 s를 붙이지 않아요. 항상 동사원형이 와요.", "wrong": "She might knows the answer.", "right": "She might know the answer." },
+      { "type": "tip", "ko": "미국 회화에서는 may보다 might를 훨씬 많이 써요. Maybe로 문장을 시작해서 같은 뜻을 말하기도 해요.", "ex": ["I might be wrong.", "Maybe she's just busy."] }
+    ]
+  },
+  "g029": {
+    "summary": "앞으로 할지도 모르는 일은 might, 그리고 might as well",
+    "points": [
+      { "type": "rule", "ko": "앞으로 할지도 모르는 일이나 일어날지도 모르는 일을 may나 might로 말해요.", "ex": ["I might go to the gym after work.", "It may snow this weekend."] },
+      { "type": "compare", "ko": "will은 그럴 거라고 확신하는 말이고, might는 그럴 수도 있다는 정도예요.", "ex": ["I'll be late tonight.", "I might be late tonight."] },
+      { "type": "rule", "ko": "그때 하고 있을지도 모르는 일은 might be 뒤에 ing를 써요.", "ex": ["I might be working late tomorrow night."] },
+      { "type": "rule", "ko": "더 나은 방법이 없으니 그냥 하자고 할 때 might as well을 써요.", "ex": ["We're already here, so we might as well eat."] },
+      { "type": "mistake", "ko": "might 뒤에 can을 또 붙일 수 없어요. 할 수 있을지도 모른다는 말은 might be able to로 해요.", "wrong": "I might can come tomorrow.", "right": "I might be able to come tomorrow." },
+      { "type": "tip", "ko": "확실히 약속하기 어려울 때 I might로 여지를 남겨요. 부정은 줄이지 않고 might not이라고 말해요.", "ex": ["I might not make it tonight."] }
+    ]
+  }
+}

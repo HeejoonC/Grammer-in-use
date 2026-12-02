@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { lectureFor, spokenParts } from './lecture'
 import { getState, rowsFor, setLast, subscribe as subscribeStore, unitList, type Row } from './store'
 import { TtsError, builtinSupported, getAudio, googleEnabled, langCode, pickBuiltinVoice, prefetch } from './tts'
 import type { Lang, Settings, Source } from './types'
@@ -18,10 +19,12 @@ export interface PlayerState {
   queue: QItem[]
   index: number
   phase: Phase
+  /** 강의를 읽는 중이면 어느 유닛의 몇 번째 항목인지 */
+  lecture: { unitId: string; point: number; total: number } | null
   notice: string
 }
 
-let ps: PlayerState = { status: 'idle', source: null, queue: [], index: 0, phase: null, notice: '' }
+let ps: PlayerState = { status: 'idle', source: null, queue: [], index: 0, phase: null, lecture: null, notice: '' }
 const listeners = new Set<() => void>()
 
 function set(patch: Partial<PlayerState>) {
@@ -345,8 +348,51 @@ function startAt(source: Source, queue: QItem[], index: number) {
   unlock()
   halt()
   setLast(source)
-  set({ status: 'playing', source, queue, index, phase: null })
+  set({ status: 'playing', source, queue, index, phase: null, lecture: null })
   void run(gen)
+}
+
+// ───────── 강의 읽기 ─────────
+
+async function runLecture(my: number, unitId: string, start: number) {
+  const lec = lectureFor(unitId)
+  if (!lec) return stop()
+  const total = lec.points.length
+  for (let i = start; i < total; i++) {
+    // 다음 항목 음성을 미리 받아 두어 항목 사이가 끊기지 않게 한다.
+    for (const next of lec.points.slice(i, i + 2)) for (const part of spokenParts(next)) prefetch(part.text, part.lang)
+    for (const part of spokenParts(lec.points[i])) {
+      await untilResumed(my)
+      if (gen !== my) return
+      set({ lecture: { unitId, point: i, total }, phase: part.lang })
+      await speak(part.text, part.lang, my)
+      if (gen !== my) return
+      set({ phase: 'rest' })
+      await playAudio(silence(part.lang === 'ko' ? 0.35 : 0.6), 1)
+      if (gen !== my) return
+    }
+  }
+  stop()
+}
+
+/** 유닛의 강의를 소리 내어 읽는다. 설명은 한국어 음성, 예문은 영어 음성. */
+export function playLecture(unitId: string, point = 0) {
+  const lec = lectureFor(unitId)
+  if (!lec) return
+  unlock()
+  halt()
+  const title = getState().units[unitId]?.title ?? ''
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: `강의 · ${title}`, artist: lec.summary })
+      navigator.mediaSession.playbackState = 'playing'
+    } catch {
+      /* ignore */
+    }
+  }
+  const at = clamp(point, 0, lec.points.length - 1)
+  set({ status: 'playing', phase: null, lecture: { unitId, point: at, total: lec.points.length } })
+  void runLecture(gen, unitId, at)
 }
 
 /** 목록을 재생한다. startSid 가 있으면 그 문장부터. */
@@ -389,7 +435,7 @@ export function resume() {
 
 export function stop() {
   halt()
-  set({ status: 'idle', phase: null })
+  set({ status: 'idle', phase: null, lecture: null })
   setSessionState('none')
 }
 
@@ -404,6 +450,10 @@ export function toggle() {
 }
 
 export function jump(delta: number) {
+  if (ps.lecture) {
+    const next = ps.lecture.point + delta
+    return next >= ps.lecture.total ? stop() : playLecture(ps.lecture.unitId, next)
+  }
   if (!ps.source || !ps.queue.length) return
   const n = ps.queue.length
   startAt(ps.source, ps.queue, (((ps.index + delta) % n) + n) % n)
@@ -421,7 +471,7 @@ export function skipGap() {
 export async function say(text: string, lang: Lang) {
   unlock()
   halt()
-  set({ status: 'idle', phase: null })
+  set({ status: 'idle', phase: null, lecture: null })
   await speak(text, lang, gen)
 }
 

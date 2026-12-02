@@ -26,6 +26,7 @@ export const DEFAULT_SETTINGS: Settings = {
   builtinVoiceEn: '',
   builtinVoiceKo: '',
   hideEn: false,
+  lectureOpen: false,
   openSections: null,
   keepAwake: false,
   fontScale: 1,

@@ -1,0 +1,1422 @@
+{
+  "g059": {
+    "summary": "be used to는 익숙하다, get used to는 익숙해지다",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "be used to는 이미 익숙하다는 뜻이에요. 뒤에는 명사나 동사의 ing 형태가 와요.",
+        "ex": [
+          "I'm used to the noise.",
+          "She's used to working late."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "get used to는 처음엔 낯설던 것에 점점 익숙해진다는 변화를 말해요.",
+        "ex": [
+          "You'll get used to it.",
+          "I'm getting used to living alone."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "여기서 to는 전치사예요. 그래서 뒤에 동사원형을 쓰면 틀리고, 꼭 ing를 붙여야 해요.",
+        "wrong": "I'm used to get up early.",
+        "right": "I'm used to getting up early."
+      },
+      {
+        "type": "compare",
+        "ko": "be 동사 없이 used to 뒤에 동사원형을 쓰면, 예전에는 그랬는데 지금은 아니라는 전혀 다른 뜻이에요.",
+        "ex": [
+          "I used to live alone.",
+          "I'm used to living alone."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "아직 적응이 안 됐다고 할 때는 still과 not을 넣거나 can't get used to라고 말하면 자연스러워요.",
+        "ex": [
+          "I'm still not used to the cold.",
+          "I can't get used to this keyboard."
+        ]
+      }
+    ]
+  },
+  "g060": {
+    "summary": "동사 뒤 전치사 다음에는 ing 형태가 와요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "talk about, insist on, apologize for처럼 동사 뒤에 전치사가 오면, 그다음 동사는 ing 형태로 써요.",
+        "ex": [
+          "We talked about moving to Seattle.",
+          "She insisted on paying for dinner."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "사람이 중간에 들어가는 동사도 있어요. thank는 for, accuse는 of, stop과 prevent는 from과 짝이에요.",
+        "ex": [
+          "He thanked me for helping him.",
+          "The rain stopped us from going out."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "사과할 때 apologize 뒤에 to 부정사를 쓰기 쉬운데, for와 ing를 써야 해요.",
+        "wrong": "He apologized to be late.",
+        "right": "He apologized for being late."
+      },
+      {
+        "type": "mistake",
+        "ko": "해냈다고 할 때 succeed 뒤에 to를 쓰기 쉬운데, in과 ing를 써야 해요.",
+        "wrong": "He succeeded to find a job.",
+        "right": "He succeeded in finding a job."
+      },
+      {
+        "type": "compare",
+        "ko": "decide나 want는 바로 to와 동사원형을 쓰지만, 전치사가 붙는 동사는 전치사 뒤에 ing를 써요.",
+        "ex": [
+          "I decided to quit.",
+          "I'm thinking about quitting."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "feel like 뒤에 ing를 쓰면 하고 싶은 기분이라는 뜻이에요. 회화에서 아주 자주 써요.",
+        "ex": [
+          "I feel like eating out tonight.",
+          "I don't feel like cooking."
+        ]
+      }
+    ]
+  },
+  "g061": {
+    "summary": "소용없다, 할 만하다, 하느라 애먹다를 ing로 말해요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "해 봤자 소용없다고 할 때 there's no point in 뒤에 ing를 써요. it's no use 뒤에도 ing가 와요.",
+        "ex": [
+          "There's no point in waiting any longer.",
+          "It's no use arguing with him."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "할 만한 가치가 있다고 할 때는 worth 뒤에 ing를 써요.",
+        "ex": [
+          "It's worth trying.",
+          "That movie isn't worth seeing."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "have trouble, spend time, be busy 뒤에도 바로 ing가 와요. 하느라 애먹거나 시간을 쓴다는 뜻이에요.",
+        "ex": [
+          "I had trouble finding a parking spot.",
+          "She spent all day cleaning."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "worth 뒤에 to 부정사를 쓰기 쉬운데 틀려요. worth 뒤에는 ing만 쓸 수 있어요.",
+        "wrong": "This museum is worth to visit.",
+        "right": "This museum is worth visiting."
+      },
+      {
+        "type": "compare",
+        "ko": "have trouble 뒤에는 ing가 오지만, 비슷한 뜻의 형용사 hard나 difficult 뒤에는 to 부정사가 와요.",
+        "ex": [
+          "I had trouble finding it.",
+          "It was hard to find."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "쇼핑이나 수영 같은 여가 활동은 go 뒤에 바로 ing를 붙여서 말해요. 사이에 to를 넣지 않아요.",
+        "ex": [
+          "Let's go shopping this weekend.",
+          "We went hiking yesterday."
+        ]
+      }
+    ]
+  },
+  "g062": {
+    "summary": "목적을 말하는 to, for, so that 구별하기",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "무엇을 하려고 하는지 목적을 말할 때는 to 뒤에 동사원형을 써요.",
+        "ex": [
+          "I called to say thank you.",
+          "She went out to get some coffee."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "for 뒤에는 명사가 와요. 물건이 무엇에 쓰이는지 용도를 말할 때는 for 뒤에 ing를 쓸 수 있어요.",
+        "ex": [
+          "Let's go out for dinner.",
+          "This knife is for cutting bread."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "so that 뒤에는 주어와 동사가 와요. 주로 can, could, would나 부정문과 함께 써요.",
+        "ex": [
+          "Speak up so that everyone can hear.",
+          "I left early so that I wouldn't be late."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "하기 위해서를 for 뒤에 ing로 옮기면 틀려요. 내가 뭘 하려는지는 to와 동사원형으로 말하세요.",
+        "wrong": "I went to the store for buying milk.",
+        "right": "I went to the store to buy milk."
+      },
+      {
+        "type": "compare",
+        "ko": "to는 주어 자신이 할 행동의 목적이에요. 다른 사람이 할 수 있게 한다는 뜻이면 so that을 써요.",
+        "ex": [
+          "I saved money to buy a car.",
+          "I'll text you the address so you can find it."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 so that의 that을 거의 빼고 so만 말해요.",
+        "ex": [
+          "Hurry up so we don't miss the bus.",
+          "I wrote it down so I wouldn't forget."
+        ]
+      }
+    ]
+  },
+  "g063": {
+    "summary": "형용사 뒤에 to를 붙여 하기 어떤지 말해요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "hard, easy, nice 같은 형용사 뒤에 to와 동사원형을 붙여요. it으로 시작해도 되고, 대상을 주어로 꺼내도 돼요.",
+        "ex": [
+          "It's hard to understand him.",
+          "He's hard to understand."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "glad, sorry, happy, surprised처럼 기분을 나타내는 형용사 뒤에 to를 써서 그 이유를 말해요.",
+        "ex": [
+          "I'm sorry to hear that.",
+          "I was surprised to see her there."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "sure to, likely to, bound to는 앞으로 그렇게 될 가능성이 높다는 뜻이에요.",
+        "ex": [
+          "She's likely to be late.",
+          "You're bound to make mistakes at first."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "내가 하기 힘들다는 말을 I로 시작하면 틀려요. it으로 시작하고 for me를 넣으세요.",
+        "wrong": "I'm hard to get up early.",
+        "right": "It's hard for me to get up early."
+      },
+      {
+        "type": "compare",
+        "ko": "nice of you to는 상대가 한 행동을 칭찬하는 말이고, 그냥 nice to는 내가 느끼는 기분을 말해요.",
+        "ex": [
+          "It was nice of you to come.",
+          "It's nice to be home."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 it is를 빼고 형용사부터 말하는 경우가 많아요. 인사말에서 특히 그래요.",
+        "ex": [
+          "Nice to meet you.",
+          "Good to see you again."
+        ]
+      }
+    ]
+  },
+  "g064": {
+    "summary": "afraid to와 afraid of ing는 뜻이 달라요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "afraid to는 겁이 나서 그 행동을 못 하거나 하기 싫다는 뜻이에요.",
+        "ex": [
+          "I was afraid to tell her the truth.",
+          "Don't be afraid to ask questions."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "afraid of 뒤에 ing를 쓰면, 원치 않는 일이 일어날까 봐 걱정된다는 뜻이에요.",
+        "ex": [
+          "I'm afraid of making a mistake.",
+          "He's afraid of losing his job."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "interested in 뒤 ing는 그걸 해 보고 싶다는 뜻이에요. 듣거나 알게 되는 것이 흥미롭다고 할 때는 interested to를 써요.",
+        "ex": [
+          "I'm interested in learning Spanish.",
+          "I'd be interested to hear your opinion."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "해 보고 싶은 일을 말할 때 interested 뒤에 바로 to를 쓰기 쉬운데, in과 ing를 써야 해요.",
+        "wrong": "I'm interested to work abroad.",
+        "right": "I'm interested in working abroad."
+      },
+      {
+        "type": "compare",
+        "ko": "sorry to는 지금 하는 행동에 대해, sorry for 뒤 ing는 이미 한 일에 대해 사과할 때 써요.",
+        "ex": [
+          "Sorry to bother you.",
+          "Sorry for being late."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 사과할 때 sorry 뒤에 그냥 주어와 동사를 붙이는 게 가장 흔하고 편해요.",
+        "ex": [
+          "I'm sorry I'm late.",
+          "Sorry I didn't call you back."
+        ]
+      }
+    ]
+  },
+  "g065": {
+    "summary": "see 뒤 동사원형은 전체, ing는 진행 중인 장면",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "see, hear, watch, notice, feel 뒤에 목적어와 동사원형을 쓰면, 그 일을 처음부터 끝까지 보거나 듣거나 느꼈다는 뜻이에요.",
+        "ex": [
+          "I saw him get in the car.",
+          "I felt something touch my arm."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "동사원형 대신 ing를 쓰면, 한창 하고 있는 도중의 모습을 보거나 들었다는 뜻이에요.",
+        "ex": [
+          "I saw him waiting for the bus.",
+          "I heard you talking on the phone."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "smell과 find 뒤에는 ing를 써요. 뭔가 타는 냄새가 나거나, 누가 뭘 하고 있는 걸 발견했을 때예요.",
+        "ex": [
+          "I smell something burning.",
+          "I found him sleeping on the couch."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "see나 hear 뒤에는 to를 넣지 않아요. 사람 뒤에 바로 동사원형이나 ing를 쓰세요.",
+        "wrong": "I heard him to come in.",
+        "right": "I heard him come in."
+      },
+      {
+        "type": "compare",
+        "ko": "한국어로는 둘 다 건너는 걸 봤다고 하지만, 영어는 끝까지 봤는지 도중에 봤는지를 구별해요.",
+        "ex": [
+          "I saw her cross the street.",
+          "I saw her crossing the street."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "지금 들리거나 보이는 것을 말할 때는 can hear, can see 뒤에 ing를 써서 말하는 경우가 많아요.",
+        "ex": [
+          "I can hear someone singing.",
+          "I can see him coming."
+        ]
+      }
+    ]
+  },
+  "g066": {
+    "summary": "ing 구문으로 동시에 한 일과 이유를 말해요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "두 가지 일이 동시에 일어날 때 한쪽을 ing로 붙여요. 하다가, 하면서 라는 뜻이에요.",
+        "ex": [
+          "I hurt my back lifting a box.",
+          "She walked home thinking about the interview."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "이유를 말할 때도 ing로 문장을 시작할 수 있어요. 부정은 ing 앞에 not을 붙여요.",
+        "ex": [
+          "Feeling tired, I went to bed early.",
+          "Not knowing what to say, I just smiled."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "먼저 끝난 일은 having 뒤에 과거분사를 써서 나타내요. 하고 나서 라는 뜻이에요.",
+        "ex": [
+          "Having finished her work, she went home."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "ing 구문의 주어는 문장의 주어와 같아야 해요. 주어가 다르면 while 문장으로 풀어 쓰세요.",
+        "wrong": "Walking home, it started to rain.",
+        "right": "While I was walking home, it started to rain."
+      },
+      {
+        "type": "compare",
+        "ko": "문장 앞의 ing 구문은 주로 글에서 써요. 말할 때는 because나 after를 넣은 문장이 더 자연스러워요.",
+        "ex": [
+          "Feeling sick, I stayed home.",
+          "I stayed home because I felt sick."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 문장 끝에 ing를 붙여서 그러면서 뭘 하고 있는지 덧붙이는 형태를 자주 써요.",
+        "ex": [
+          "He's in the kitchen making dinner.",
+          "We sat there talking for hours."
+        ]
+      }
+    ]
+  },
+  "g067": {
+    "summary": "셀 수 있는 명사와 셀 수 없는 명사의 기본",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "셀 수 있는 명사는 하나일 때 a나 an을 붙이고, 여럿이면 복수형으로 써요.",
+        "ex": [
+          "I ate a banana.",
+          "I love bananas."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "rice, water, money, music 같은 셀 수 없는 명사는 a를 붙이지 않고 복수형도 없어요.",
+        "ex": [
+          "We eat rice every day.",
+          "I listen to music at work."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "셀 수 있으면 many와 a few, 셀 수 없으면 much와 a little을 써요. some은 둘 다에 쓸 수 있어요.",
+        "ex": [
+          "I don't have many friends here.",
+          "I don't have much time."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어에는 관사가 없어서 a를 자주 빠뜨려요. 셀 수 있는 단수 명사는 혼자 쓸 수 없어요.",
+        "wrong": "I'm looking for job.",
+        "right": "I'm looking for a job."
+      },
+      {
+        "type": "compare",
+        "ko": "뜻이 비슷해도 job은 셀 수 있고 work는 셀 수 없어요. 그래서 a를 붙이는지가 달라요.",
+        "ex": [
+          "I got a new job.",
+          "I have a lot of work today."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "셀 수 없는 것을 세고 싶으면 a cup of, a piece of, a bowl of 같은 단위를 앞에 붙여요.",
+        "ex": [
+          "Can I get a cup of coffee?",
+          "I had a bowl of rice."
+        ]
+      }
+    ]
+  },
+  "g068": {
+    "summary": "뜻에 따라 달라지는 명사, 영어에서 못 세는 명사",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "같은 단어도 뜻에 따라 달라져요. room은 방이면 셀 수 있고, 공간이라는 뜻이면 셀 수 없어요.",
+        "ex": [
+          "Do you have a room for tonight?",
+          "There's no room in the car."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "experience는 겪은 일 하나하나면 셀 수 있고, 쌓인 경력이라는 뜻이면 셀 수 없어요.",
+        "ex": [
+          "It was a great experience.",
+          "She has a lot of experience."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "advice, information, news, furniture, luggage는 영어에서 셀 수 없어요. a도 복수형도 쓰지 않아요.",
+        "ex": [
+          "I need some advice.",
+          "That's great news!"
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어로는 정보들이라고 할 수 있어서 s를 붙이기 쉬워요. information은 항상 단수형이에요.",
+        "wrong": "He gave me many informations.",
+        "right": "He gave me a lot of information."
+      },
+      {
+        "type": "compare",
+        "ko": "뜻은 비슷해도 suitcase는 셀 수 있고 luggage는 셀 수 없어요. suggestion과 advice도 같은 관계예요.",
+        "ex": [
+          "I have two suitcases.",
+          "I have a lot of luggage."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "카페에서는 coffee도 한 잔이라는 뜻으로 세요. a coffee, two coffees 라고 주문해요.",
+        "ex": [
+          "Can I get two coffees, please?"
+        ]
+      }
+    ]
+  },
+  "g069": {
+    "summary": "직업과 설명에는 a를 붙이고, 복수는 관사 없이",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "사람이나 사물이 무엇인지 설명할 때, 특히 직업을 말할 때 단수 명사 앞에 a나 an을 꼭 붙여요.",
+        "ex": [
+          "My sister is a nurse.",
+          "That's a great idea."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "복수 명사로 무엇인지 설명할 때는 아무것도 붙이지 않아요. 몇 개쯤이라는 뜻이면 some을 써요.",
+        "ex": [
+          "My parents are teachers.",
+          "I need some new shoes."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "감탄하는 what 뒤에, 그리고 such 뒤에 셀 수 있는 단수 명사가 오면 a를 넣어요.",
+        "ex": [
+          "What a beautiful day!",
+          "He's such a nice guy."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어에는 관사가 없어서 직업을 말할 때 a나 an을 빼먹기 쉬워요. 꼭 넣으세요.",
+        "wrong": "My father is engineer.",
+        "right": "My father is an engineer."
+      },
+      {
+        "type": "compare",
+        "ko": "some을 붙이면 몇 개쯤이라는 양의 느낌이고, 안 붙이면 그 종류 전체를 말하는 거예요.",
+        "ex": [
+          "I like bananas.",
+          "I bought some bananas."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "a와 an은 철자가 아니라 소리로 골라요. 모음 소리로 시작하면 an, 자음 소리로 시작하면 a예요.",
+        "ex": [
+          "It takes an hour.",
+          "She goes to a university in Boston."
+        ]
+      }
+    ]
+  },
+  "g070": {
+    "summary": "처음 말하면 a, 서로 아는 그것이면 the",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "처음 꺼내는 것이나 여럿 중 아무거나 하나는 a를 써요. 그것을 다시 말할 때는 the로 바꿔요.",
+        "ex": [
+          "I saw a movie last night.",
+          "The movie was really long."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "말하는 사람과 듣는 사람이 둘 다 어느 것인지 알면 처음부터 the를 써요.",
+        "ex": [
+          "Can you close the door?",
+          "Where's the bathroom?"
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어로는 그냥 창문 좀 열어 달라고 해서 the를 빼먹기 쉬워요. 단수 명사에는 관사가 필요해요.",
+        "wrong": "Can you open window?",
+        "right": "Can you open the window?"
+      },
+      {
+        "type": "compare",
+        "ko": "a는 어느 것이든 하나라는 뜻이고, the는 바로 그것이라는 뜻이에요. 관사 하나로 뜻이 달라져요.",
+        "ex": [
+          "I need a pen.",
+          "I need the pen you borrowed."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "말할 때 the는 약하게 발음해요. 모음 소리 앞에서는 디에 가깝게 소리 나요.",
+        "ex": [
+          "The end of the movie was sad."
+        ]
+      }
+    ]
+  },
+  "g071": {
+    "summary": "하나뿐이거나 뻔히 아는 것에는 the를 써요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "세상에 하나뿐인 것에는 the를 써요. sun, sky, world, ocean 앞에 the가 붙어요.",
+        "ex": [
+          "The sun is out today.",
+          "It's the best pizza in the world."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "same 앞, 그리고 top, end, middle, left처럼 위치를 말하는 단어 앞에도 the를 써요.",
+        "ex": [
+          "We ordered the same thing.",
+          "It's at the end of the hall."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "방 번호나 페이지 번호처럼 명사 뒤에 숫자가 오면 the를 쓰지 않아요.",
+        "ex": [
+          "I'm in room 12.",
+          "Turn to page 30."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "breakfast, lunch, dinner 같은 식사 이름 앞에는 보통 the를 쓰지 않아요.",
+        "wrong": "What did you have for the lunch?",
+        "right": "What did you have for lunch?"
+      },
+      {
+        "type": "compare",
+        "ko": "라디오를 듣는다고 할 때는 the를 붙이지만, 텔레비전을 본다고 할 때는 the 없이 말해요.",
+        "ex": [
+          "I listened to the radio.",
+          "I watched TV all night."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "영화 보러 간다, 병원이나 은행에 간다고 할 때는 특정한 곳이 아니어도 the를 붙여 말해요.",
+        "ex": [
+          "Let's go to the movies.",
+          "I have to go to the doctor."
+        ]
+      }
+    ]
+  },
+  "g072": {
+    "summary": "school과 the school, 목적이냐 건물이냐",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "학교, 대학, 교회, 감옥에 원래 목적대로 가거나 있을 때는 the 없이 말해요.",
+        "ex": [
+          "My kids are at school.",
+          "He goes to church every Sunday."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "bed, work, home도 the 없이 써요. 그리고 go home에는 to도 넣지 않아요.",
+        "ex": [
+          "I went to bed at midnight.",
+          "Let's go home."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "미국 영어에서는 입원해 있다고 할 때 the를 붙여서 in the hospital이라고 해요.",
+        "ex": [
+          "My grandfather is in the hospital."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "일하러 간다, 일하는 중이다 라고 할 때 work 앞에 the를 붙이면 틀려요.",
+        "wrong": "I'm still at the work.",
+        "right": "I'm still at work."
+      },
+      {
+        "type": "compare",
+        "ko": "학생으로 다니는 게 아니라 다른 볼일로 그 건물에 갈 때는 the를 붙여요.",
+        "ex": [
+          "My son is at school right now.",
+          "I went to the school to meet his teacher."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "수업 들으러 간다고 할 때는 go to class, 수업 중이라고 할 때는 in class 라고 the 없이 말해요.",
+        "ex": [
+          "I have to go to class.",
+          "Sorry, I was in class."
+        ]
+      }
+    ]
+  },
+  "g073": {
+    "summary": "일반적인 이야기에는 the를 붙이지 않아요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "어떤 것 전체에 대해 일반적으로 말할 때는 복수 명사나 셀 수 없는 명사를 the 없이 써요.",
+        "ex": [
+          "I love dogs.",
+          "Music helps me relax."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "특정한 것을 가리킬 때는 the를 붙여요. 뒤에 어떤 것인지 설명이 붙는 경우가 많아요.",
+        "ex": [
+          "The dogs next door bark all night.",
+          "I liked the music in that movie."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "life, music, society, nature를 일반적인 뜻으로 쓸 때 the를 붙이면 틀려요.",
+        "wrong": "The life is hard sometimes.",
+        "right": "Life is hard sometimes."
+      },
+      {
+        "type": "compare",
+        "ko": "most people은 일반적인 대부분의 사람들이고, most of the people은 특정한 무리 중 대부분이에요.",
+        "ex": [
+          "Most people like pizza.",
+          "Most of the people here know me."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "취향을 묻고 답할 때는 the 없이 복수형으로 말하는 게 자연스러워요.",
+        "ex": [
+          "Do you like scary movies?",
+          "I'm really into old cars."
+        ]
+      }
+    ]
+  },
+  "g074": {
+    "summary": "the로 종류 전체, 악기, 어떤 사람들을 말해요",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "동물이나 발명품의 종류 전체를 말할 때 the와 단수 명사를 쓸 수 있어요. 조금 딱딱한 표현이에요.",
+        "ex": [
+          "The giraffe is the tallest animal.",
+          "Who invented the telephone?"
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "the 뒤에 형용사를 쓰면 그런 사람들 전체를 뜻해요. the French처럼 한 나라 사람들도 이렇게 말해요.",
+        "ex": [
+          "We should help the homeless.",
+          "The French love good food."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "the 뒤 형용사는 사람들 전체만 뜻해요. 한 사람을 말할 때는 형용사 뒤에 person이나 man을 붙이세요.",
+        "wrong": "I saw a homeless on the street.",
+        "right": "I saw a homeless man on the street."
+      },
+      {
+        "type": "compare",
+        "ko": "악기를 연주한다고 할 때는 the를 붙이지만, 운동 경기를 한다고 할 때는 the를 붙이지 않아요.",
+        "ex": [
+          "I play the violin.",
+          "I play tennis."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "일상 대화에서 종류 전체를 말할 때는 the와 단수보다 그냥 복수형을 훨씬 많이 써요.",
+        "ex": [
+          "Giraffes have really long necks."
+        ]
+      }
+    ]
+  },
+  "g075": {
+    "summary": "나라와 도시 이름은 the 없이, 바다와 강은 the",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "대륙, 나라, 주, 도시 이름에는 the를 붙이지 않아요.",
+        "ex": [
+          "I've never been to Africa.",
+          "My cousin lives in Texas."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "이름에 Republic, Kingdom, States가 들어가거나 복수형으로 끝나는 나라 이름에는 the를 붙여요.",
+        "ex": [
+          "He's from the Philippines.",
+          "I'd love to visit the United Kingdom."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "바다, 강, 운하, 사막, 그리고 여러 섬으로 된 곳의 이름에는 the를 붙여요.",
+        "ex": [
+          "We flew over the Pacific.",
+          "They took a cruise on the Nile."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "미국의 정식 이름에는 States가 들어 있어서 the가 필요해요. 한국어 식으로 빼먹기 쉬워요.",
+        "wrong": "I want to live in United States.",
+        "right": "I want to live in the United States."
+      },
+      {
+        "type": "compare",
+        "ko": "산 하나의 이름에는 the가 없지만, 산맥 이름에는 the를 붙여요. 호수 하나에도 the가 없어요.",
+        "ex": [
+          "Have you ever seen Mount Everest?",
+          "We went skiing in the Alps."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "미국을 말할 때 회화에서는 the States라고 짧게 말하는 경우가 많아요.",
+        "ex": [
+          "How long have you been in the States?"
+        ]
+      }
+    ]
+  },
+  "g076": {
+    "summary": "거리, 공항, 대학은 the 없이, 호텔과 박물관은 the",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "거리, 공원, 광장, 공항, 역, 대학 이름에는 보통 the를 붙이지 않아요.",
+        "ex": [
+          "Our hotel is on Main Street.",
+          "We landed at Kennedy Airport."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "호텔, 극장, 박물관, 신문 이름에는 the를 붙여요.",
+        "ex": [
+          "We stayed at the Hilton.",
+          "I read it in the New York Times."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "이름 안에 of가 들어 있으면 보통 the를 붙여요.",
+        "ex": [
+          "We saw the Statue of Liberty.",
+          "They walked on the Great Wall of China."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "가게, 식당, 회사 이름은 사람 이름처럼 취급해서 the를 붙이지 않아요.",
+        "wrong": "I work for the Samsung.",
+        "right": "I work for Samsung."
+      },
+      {
+        "type": "compare",
+        "ko": "같은 대학이라도 이름이 앞에 오면 the가 없고, of로 이어지는 이름이면 the를 붙여요.",
+        "ex": [
+          "He went to Boston University.",
+          "He went to the University of Chicago."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 호텔이나 박물관 이름의 뒷부분을 빼고 the와 이름만 말하는 경우가 많아요.",
+        "ex": [
+          "We're staying at the Hyatt.",
+          "Let's meet at the Met."
+        ]
+      }
+    ]
+  },
+  "g077": {
+    "summary": "늘 복수인 명사와 단수 취급하는 명사 구별하기",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "pants, jeans, glasses, scissors는 늘 복수형이에요. 하나를 셀 때는 a pair of를 써요.",
+        "ex": [
+          "These jeans are too tight.",
+          "I need a new pair of glasses."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "news와 mathematics는 s로 끝나도 단수예요. 반대로 police는 s가 없어도 복수로 취급해요.",
+        "ex": [
+          "The news is on at six.",
+          "The police are on their way."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "숫자와 명사를 묶어 다른 명사를 꾸밀 때는 그 명사를 단수형으로 써요.",
+        "ex": [
+          "Do you have a ten-dollar bill?",
+          "We took a two-week vacation."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "안경이나 바지는 한 개여도 복수예요. 그래서 동사도 is가 아니라 are를 써야 해요.",
+        "wrong": "Where is my glasses?",
+        "right": "Where are my glasses?"
+      },
+      {
+        "type": "compare",
+        "ko": "복수 명사에는 보통 are를 쓰지만, 기간이나 금액은 한 덩어리로 봐서 is를 써요.",
+        "ex": [
+          "Three years is a long time.",
+          "Twenty dollars isn't enough."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "person의 복수는 people이에요. 일상 회화에서는 사람 수를 말할 때 persons라고 하지 않아요.",
+        "ex": [
+          "How many people are coming?"
+        ]
+      }
+    ]
+  },
+  "g078": {
+    "summary": "명사 두 개를 붙여 하나의 명사처럼 쓰는 법",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "명사 두 개를 나란히 쓰면 앞 명사가 뒤 명사의 종류를 설명해요. 핵심은 뒤에 오는 명사예요.",
+        "ex": [
+          "He's a bus driver.",
+          "We need a new kitchen table."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "앞에 오는 명사는 형용사 역할이라서, 뜻이 복수여도 단수형으로 써요.",
+        "ex": [
+          "I got an eye exam yesterday.",
+          "She has a vegetable garden."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "신발처럼 늘 여러 개인 것도 앞 명사로 쓸 때는 s를 떼야 해요.",
+        "wrong": "Is there a shoes store near here?",
+        "right": "Is there a shoe store near here?"
+      },
+      {
+        "type": "compare",
+        "ko": "a coffee cup은 커피 마시는 컵이고, a cup of coffee는 컵에 담긴 커피예요.",
+        "ex": [
+          "I broke my favorite coffee cup.",
+          "I'd love a cup of coffee."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "일상에서 쓰는 물건 이름 중에 이렇게 만든 말이 아주 많아요. 말할 때 강세는 보통 앞 명사에 줘요.",
+        "ex": [
+          "Where's my phone charger?",
+          "I'm stuck in a traffic jam."
+        ]
+      }
+    ]
+  },
+  "g079": {
+    "summary": "사람에는 아포스트로피 s, 사물에는 of",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "사람이나 동물의 것을 말할 때는 이름이나 명사 뒤에 아포스트로피 s를 붙여요.",
+        "ex": [
+          "That's Tom's car.",
+          "I borrowed my brother's laptop."
+        ]
+      },
+      {
+        "type": "compare",
+        "ko": "사람과 달리 사물이나 장소에는 보통 of를 써요. 똑같이 이름을 물어도 이렇게 달라져요.",
+        "ex": [
+          "What's your sister's name?",
+          "What's the name of this street?"
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "yesterday, today, tomorrow 같은 시간 표현과 기간에도 아포스트로피 s를 붙일 수 있어요.",
+        "ex": [
+          "Did you see yesterday's game?",
+          "I need a week's vacation."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "두 사람이 함께 가진 것이면 뒤에 오는 이름에만 아포스트로피 s를 붙여요.",
+        "ex": [
+          "We went to Jack and Karen's wedding."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어 순서대로 사람에게 of를 쓰면 어색해요. 사람의 것은 아포스트로피 s로 말하세요.",
+        "wrong": "This is the bag of my mom.",
+        "right": "This is my mom's bag."
+      },
+      {
+        "type": "tip",
+        "ko": "누구네 집이나 가게를 말할 때는 뒤의 명사를 빼고 아포스트로피 s로 끝내는 경우가 많아요.",
+        "ex": [
+          "I'm staying at my sister's.",
+          "We had dinner at Mike's."
+        ]
+      }
+    ]
+  },
+  "g080": {
+    "summary": "myself, yourself는 주어와 목적어가 같을 때",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "주어가 한 행동이 자기 자신에게 돌아올 때 myself, yourself, himself 같은 말을 써요.",
+        "ex": [
+          "I burned myself on the stove.",
+          "He talks to himself a lot."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "남이 해 준 게 아니라 직접 했다고 강조할 때도 문장 끝에 붙여요.",
+        "ex": [
+          "I made this cake myself.",
+          "Did you paint it yourself?"
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "feel, relax, concentrate, meet 뒤에는 myself 같은 말을 붙이지 않아요. 동사만 쓰면 돼요.",
+        "wrong": "I can't concentrate myself today.",
+        "right": "I can't concentrate today."
+      },
+      {
+        "type": "compare",
+        "ko": "themselves는 각자 자기 자신을 뜻하고, each other는 서로를 뜻해요.",
+        "ex": [
+          "They looked at themselves in the mirror.",
+          "They looked at each other."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "enjoy yourself는 즐겁게 보내라는 말이고, help yourself는 마음껏 갖다 먹으라는 말이에요.",
+        "ex": [
+          "Did you enjoy yourself?",
+          "Help yourself to anything in the fridge."
+        ]
+      }
+    ]
+  },
+  "g081": {
+    "summary": "a friend of mine, my own, by myself 쓰는 법",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "내 친구 중 한 명이라고 할 때 a friend of mine이라고 해요. of 뒤에 mine, yours, hers 같은 형태를 써요.",
+        "ex": [
+          "I ran into an old friend of mine.",
+          "Is she a friend of yours?"
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "own은 반드시 my, your, his 같은 소유격 뒤에 써요. 남의 것이 아닌 자기만의 것이라고 강조하는 말이에요.",
+        "ex": [
+          "I want my own room.",
+          "She started her own business."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "on my own과 by myself는 둘 다 혼자서, 또는 남의 도움 없이 라는 뜻이에요.",
+        "ex": [
+          "I live on my own.",
+          "She fixed it by herself."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "of 뒤에 me나 my를 쓰면 틀려요. mine, yours 같은 소유대명사를 써야 해요.",
+        "wrong": "She's a friend of me.",
+        "right": "She's a friend of mine."
+      },
+      {
+        "type": "compare",
+        "ko": "my friend는 누군지 서로 아는 그 친구이고, a friend of mine은 여러 친구 중 한 명이에요.",
+        "ex": [
+          "My friend is waiting outside.",
+          "A friend of mine works there."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "혼자 해냈다는 걸 강조할 때는 회화에서 all by myself라고 all을 붙여 말하기도 해요.",
+        "ex": [
+          "I did it all by myself."
+        ]
+      }
+    ]
+  },
+  "g082": {
+    "summary": "there는 있다고 처음 알릴 때, it은 그것을 가리킬 때",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "무엇이 있다고 처음 말할 때 there is나 there are로 시작해요.",
+        "ex": [
+          "There's a new cafe near my office.",
+          "There are two bathrooms upstairs."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "there 뒤에는 is 말고도 will be, must be, used to be, seems to be를 쓸 수 있어요.",
+        "ex": [
+          "There must be a mistake.",
+          "There used to be a bank here."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "날씨, 시간, 거리를 말할 때, 그리고 to 부정사 내용을 뒤로 보낼 때는 it을 주어로 써요.",
+        "ex": [
+          "It's a long way from here.",
+          "It was nice to see you."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "무엇이 있었다고 처음 말할 때 it으로 시작하면 틀려요. there를 써야 해요.",
+        "wrong": "It was a lot of traffic this morning.",
+        "right": "There was a lot of traffic this morning."
+      },
+      {
+        "type": "compare",
+        "ko": "there로 처음 꺼내고, 그다음에 그것을 다시 가리킬 때는 it으로 받아요.",
+        "ex": [
+          "There's a new restaurant downtown.",
+          "It's really good."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "근처에 뭐가 있는지 물을 때 Is there로 시작하면 돼요. 여행할 때 정말 자주 쓰는 질문이에요.",
+        "ex": [
+          "Is there a pharmacy near here?",
+          "Is there anything to eat?"
+        ]
+      }
+    ]
+  },
+  "g083": {
+    "summary": "긍정문에는 some, 부정문과 의문문에는 any",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "보통 긍정문에는 some을, 부정문과 의문문에는 any를 써요.",
+        "ex": [
+          "I bought some bread.",
+          "I didn't buy any milk."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "권하거나 부탁하는 질문에는 any 대신 some을 써요. 상대가 그러겠다고 답하길 기대하니까요.",
+        "ex": [
+          "Would you like some coffee?",
+          "Can I have some water?"
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "긍정문에 쓴 any는 어느 것이든 상관없다는 뜻이에요.",
+        "ex": [
+          "You can take any bus.",
+          "Any day next week works for me."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "부정문에 some을 그대로 쓰기 쉬워요. not이 있으면 any로 바꿔야 해요.",
+        "wrong": "I don't have some money.",
+        "right": "I don't have any money."
+      },
+      {
+        "type": "compare",
+        "ko": "something과 anything, someone과 anyone도 some과 any와 똑같은 규칙을 따라요.",
+        "ex": [
+          "I heard something outside.",
+          "I didn't hear anything."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 질문할 때 주어와 동사를 빼고 any로 바로 시작하기도 해요.",
+        "ex": [
+          "Any questions so far?",
+          "Any plans for the weekend?"
+        ]
+      }
+    ]
+  },
+  "g084": {
+    "summary": "no, none, nothing, nobody로 없다고 말하기",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "no는 명사 앞에 써서 하나도 없다는 뜻이에요. not any와 같은 뜻이에요.",
+        "ex": [
+          "I have no idea.",
+          "There's no milk left."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "none은 뒤에 명사를 바로 붙이지 않아요. 혼자 쓰거나 none of 형태로 써요.",
+        "ex": [
+          "None of my friends came.",
+          "I wanted some cake, but there was none left."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "nothing, nobody, no one, nowhere는 그 자체가 부정이에요. 그래서 동사는 긍정형으로 써요.",
+        "ex": [
+          "Nobody called me today.",
+          "There's nothing to eat."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "한국어는 아무것도 안 했다고 하지만 영어는 부정을 한 번만 써요. not 뒤에는 anything을 쓰세요.",
+        "wrong": "I didn't say nothing.",
+        "right": "I didn't say anything."
+      },
+      {
+        "type": "compare",
+        "ko": "nothing은 아무것도 없다는 뜻이고, 긍정문의 anything은 뭐든지 괜찮다는 뜻이에요.",
+        "ex": [
+          "I have nothing to wear.",
+          "You can wear anything you want."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "동사 뒤 목적어 자리에는 nobody보다 not과 anybody를 쓰는 게 회화에서 더 흔해요.",
+        "ex": [
+          "I didn't see anybody.",
+          "I don't know anyone here."
+        ]
+      }
+    ]
+  },
+  "g085": {
+    "summary": "much와 many, little과 few, a lot of 구별하기",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "many와 few는 셀 수 있는 복수 명사에, much와 little은 셀 수 없는 명사에 써요.",
+        "ex": [
+          "I don't have many friends.",
+          "We don't have much time."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "a lot of, lots of, plenty of는 둘 다에 쓸 수 있어요. plenty of는 충분하고도 남는다는 뜻이에요.",
+        "ex": [
+          "She has a lot of friends.",
+          "Don't rush, we have plenty of time."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "too, so, very 뒤에서는 긍정문에도 much와 many를 자연스럽게 써요.",
+        "ex": [
+          "I ate too much.",
+          "There are so many people here."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "긍정문에서 much를 혼자 쓰면 어색해요. 많다고 할 때는 a lot of를 쓰세요.",
+        "wrong": "I drank much coffee today.",
+        "right": "I drank a lot of coffee today."
+      },
+      {
+        "type": "compare",
+        "ko": "a few와 a little은 조금 있다는 긍정적인 뜻이고, a 없이 few와 little은 거의 없다는 부정적인 뜻이에요.",
+        "ex": [
+          "I have a few friends here.",
+          "I have few friends here."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "few나 little을 혼자 쓰면 딱딱하게 들려요. 회화에서는 not many, not much라고 말해요.",
+        "ex": [
+          "Not many people know that.",
+          "There's not much left."
+        ]
+      }
+    ]
+  },
+  "g086": {
+    "summary": "all, most, some 뒤에 of를 쓸 때와 안 쓸 때",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "일반적인 이야기를 할 때는 all, most, some, no 뒤에 바로 명사를 써요. of를 넣지 않아요.",
+        "ex": [
+          "Most kids love ice cream.",
+          "Some people never eat breakfast."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "특정한 것 중에서 얼마인지 말할 때는 of를 쓰고, 뒤에 the, my, these 같은 말을 붙여요.",
+        "ex": [
+          "Most of my friends are married.",
+          "Some of the food was cold."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "it, them, us 같은 대명사 앞에서는 반드시 of를 써요.",
+        "ex": [
+          "I've read most of them.",
+          "None of it was true."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "대부분의 사람들을 most of people이라고 하면 틀려요. the나 my가 없으면 of도 빼세요.",
+        "wrong": "Most of people like pizza.",
+        "right": "Most people like pizza."
+      },
+      {
+        "type": "compare",
+        "ko": "all과 half 뒤에서는 명사 앞의 of를 빼도 돼요. 하지만 most나 some 뒤에서는 뺄 수 없어요.",
+        "ex": [
+          "All my friends live nearby.",
+          "Most of my friends live nearby."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "all of us 대신 we all이라고 주어 뒤에 all을 넣는 말투도 회화에서 아주 흔해요.",
+        "ex": [
+          "We all went out for dinner.",
+          "They all said yes."
+        ]
+      }
+    ]
+  },
+  "g087": {
+    "summary": "둘에 대해 말하는 both, neither, either",
+    "points": [
+      {
+        "type": "rule",
+        "ko": "두 개나 두 사람에 대해서만 써요. both는 둘 다, neither는 둘 다 아님, either는 둘 중 어느 쪽이든 이라는 뜻이에요.",
+        "ex": [
+          "Both restaurants are good.",
+          "Neither restaurant is cheap."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "the나 my 앞, 그리고 them, us 앞에서는 of를 써요. both는 명사 앞에서만 of를 뺄 수 있어요.",
+        "ex": [
+          "Both my parents are teachers.",
+          "Neither of us can swim."
+        ]
+      },
+      {
+        "type": "rule",
+        "ko": "both는 and와, either는 or와, neither는 nor와 짝을 이뤄요.",
+        "ex": [
+          "She speaks both English and Spanish.",
+          "You can either call or text me."
+        ]
+      },
+      {
+        "type": "mistake",
+        "ko": "둘 다 아니라고 할 때 both와 not을 같이 쓰면 어색해요. neither를 쓰고 동사는 긍정형으로 하세요.",
+        "wrong": "Both of them didn't come.",
+        "right": "Neither of them came."
+      },
+      {
+        "type": "compare",
+        "ko": "둘일 때는 both와 neither를 쓰고, 셋 이상일 때는 all과 none을 써요.",
+        "ex": [
+          "Both of my parents came.",
+          "All of my friends came."
+        ]
+      },
+      {
+        "type": "tip",
+        "ko": "회화에서는 neither 대신 not과 either를 함께 써서 둘 다 아니라고 말하는 경우가 많아요.",
+        "ex": [
+          "I don't like either of them.",
+          "I haven't seen either movie."
+        ]
+      }
+    ]
+  }
+}

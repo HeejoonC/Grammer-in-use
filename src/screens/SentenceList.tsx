@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconDown, IconPlus, IconStar, IconTrash, IconUp } from '../components/Icons'
+import { LectureCard } from '../components/LectureCard'
 import { toast, TopBar } from '../components/ui'
 import { play, stop, usePlayer, type Phase } from '../lib/player'
 import { back, go } from '../lib/router'
@@ -85,6 +86,8 @@ export function SentenceList({ source }: { source: Source }) {
         )}
         <span className="toolbar-count">{rows.length}문장</span>
       </div>
+
+      {unit && <LectureCard unitId={unit.id} />}
 
       {rows.length === 0 && !unit && (
         <p className="empty">

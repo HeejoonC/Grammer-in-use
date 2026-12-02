@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parsePairs } from '../src/lib/parse'
 import { applyRating, isDue, isLearned } from '../src/lib/srs'
 import { DEFAULT_SETTINGS, unitList, withToc } from '../src/lib/store'
+import { LECTURES, spokenParts } from '../src/lib/lecture'
 import { SEED } from '../src/lib/seed'
 import { TOC, TOC_ENTRIES } from '../src/lib/toc'
 import type { State } from '../src/lib/types'
@@ -180,5 +181,37 @@ describe('built-in example sentences', () => {
     expect(start.units.g002.sentences).toHaveLength(20)
     expect(start.units.g002.title).toBe('Unit 2 · Simple Present (I do)')
     expect(start.units.g003.sentences).toEqual([{ id: 'm', ko: '내 문장', en: 'My own.' }])
+  })
+})
+
+describe('unit lectures', () => {
+  const HANGUL = /[ㄱ-ㆎ가-힣]/
+
+  it('has a lecture for every book unit with all four kinds of content', () => {
+    expect(Object.keys(LECTURES).sort()).toEqual(TOC_ENTRIES.map((e) => e.id))
+    for (const e of TOC_ENTRIES) {
+      const lec = LECTURES[e.id]
+      const types = lec.points.map((p) => p.type)
+      expect(lec.summary.length, e.id).toBeGreaterThan(0)
+      expect(lec.points.length, e.id).toBeGreaterThanOrEqual(4)
+      expect(lec.points.length, e.id).toBeLessThanOrEqual(6)
+      for (const t of ['rule', 'mistake', 'compare', 'tip']) expect(types, `${e.id} ${t}`).toContain(t)
+    }
+  })
+
+  it('reads the explanation in Korean, then examples in English, and never the wrong sentence', () => {
+    for (const lec of Object.values(LECTURES)) {
+      for (const p of lec.points) {
+        const parts = spokenParts(p)
+        expect(parts[0]).toEqual({ lang: 'ko', text: p.ko })
+        expect(HANGUL.test(parts[0].text)).toBe(true)
+        expect(parts.length).toBeGreaterThan(1)
+        for (const part of parts.slice(1)) {
+          expect(part.lang).toBe('en')
+          expect(HANGUL.test(part.text)).toBe(false)
+          if (p.type === 'mistake') expect(part.text).not.toBe(p.wrong)
+        }
+      }
+    }
   })
 })

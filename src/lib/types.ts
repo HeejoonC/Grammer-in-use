@@ -51,7 +51,9 @@ export interface Settings {
   builtinVoiceEn: string
   builtinVoiceKo: string
   hideEn: boolean
-  /** 홈에서 펼쳐 둔 영역. null 이면 문장이 있는 영역을 자동으로 펼친다. */
+  /** 유닛 화면의 강의 카드를 펼쳐 둘지 */
+  lectureOpen: boolean
+  /** 홈에서 펼쳐 둔 영역. null 이면 마지막으로 공부한 영역을 자동으로 펼친다. */
   openSections: string[] | null
   keepAwake: boolean
   fontScale: number

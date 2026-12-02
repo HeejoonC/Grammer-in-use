@@ -760,6 +760,150 @@ textarea.input {
   font-weight: 700;
 }
 
+/* ───── 강의 카드 ───── */
+
+.lecture {
+  margin: 10px 12px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.lecture-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 4px;
+}
+
+.lecture-toggle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.lecture-chev {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.lecture.open .lecture-chev {
+  transform: rotate(90deg);
+}
+
+.lecture-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.lecture-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: 0.4px;
+}
+
+:root[data-theme='dark'] .lecture-label {
+  color: #ff8a80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lecture-label {
+    color: #ff8a80;
+  }
+}
+
+.lecture-summary {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lecture-points {
+  border-top: 1px solid var(--border);
+}
+
+.lp + .lp {
+  border-top: 1px solid var(--border);
+}
+
+.lp {
+  border-left: 4px solid transparent;
+  scroll-margin: 130px 0 170px;
+}
+
+.lp.current {
+  background: var(--tint-en);
+  border-left-color: var(--line-en);
+}
+
+.lp-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 12px 14px 12px 10px;
+  text-align: left;
+}
+
+.lp-tag {
+  padding: 1px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.lp.mistake .lp-tag {
+  color: var(--again);
+}
+
+.lp.compare .lp-tag {
+  color: var(--line-gap);
+}
+
+.lp.tip .lp-tag {
+  color: var(--good);
+}
+
+.lp-ko {
+  font-size: calc(15px * var(--fs));
+  line-height: 1.6;
+}
+
+.lp-en {
+  font-size: calc(16px * var(--fs));
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--en);
+  overflow-wrap: anywhere;
+}
+
+.lp-wrong {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.lp-wrong b {
+  color: var(--again);
+}
+
+.lp-right b {
+  color: var(--good);
+}
+
 /* ───── 문장 목록 ───── */
 
 .toolbar {
