@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { seedFor } from './seed'
 import { applyRating, emptyProg, isDue } from './srs'
+import { clearReview, clearStats, recordDrill } from './stats'
 import { TOC_ENTRIES, isTocUnit, tocEntry, tocTitle } from './toc'
 import type { Prog, Rating, Sentence, Settings, Source, State, Unit } from './types'
 import { dayNumber, uid } from './util'
@@ -9,7 +10,7 @@ const KEY = 'giu_v3'
 
 export const DEFAULT_SETTINGS: Settings = {
   order: 'ko-en',
-  afterEnd: 'loop',
+  afterEnd: 'next',
   shuffle: false,
   waitMode: 'auto',
   waitScale: 1.4,
@@ -31,6 +32,8 @@ export const DEFAULT_SETTINGS: Settings = {
   keepAwake: false,
   fontScale: 1,
   theme: 'auto',
+  goalPasses: 100,
+  version: 2,
 }
 
 const sameSentences = (a: Sentence[], b: Sentence[]) =>
@@ -80,6 +83,8 @@ export function withToc(s: State): State {
   return changed ? { ...s, units, sync: { ...s.sync, dirtyUnits } } : s
 }
 
+const newDevice = () => Math.random().toString(36).slice(2, 8).padEnd(6, '0')
+
 function initialState(): State {
   return withToc({
     units: {},
@@ -87,7 +92,21 @@ function initialState(): State {
     settings: { ...DEFAULT_SETTINGS },
     sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
     last: null,
+    pos: null,
+    device: newDevice(),
+    laps: {},
   })
+}
+
+/** 예전에 저장된 설정을 지금 형식으로 옮긴다. */
+export function migrateSettings(saved: Partial<Settings> | undefined): Settings {
+  const settings = { ...DEFAULT_SETTINGS, ...saved }
+  if ((saved?.version ?? 1) < 2) {
+    // 유닛이 끝나면 다음 유닛으로 넘어가는 것이 기본이 되었다.
+    settings.afterEnd = 'next'
+    settings.version = 2
+  }
+  return settings
 }
 
 function load(): State {
@@ -99,9 +118,12 @@ function load(): State {
     return withToc({
       units: saved.units ?? {},
       prog: saved.prog ?? {},
-      settings: { ...DEFAULT_SETTINGS, ...saved.settings },
+      settings: migrateSettings(saved.settings),
       sync: { ...base.sync, ...saved.sync },
       last: saved.last ?? null,
+      pos: saved.pos ?? null,
+      device: saved.device || base.device,
+      laps: saved.laps ?? {},
     })
   } catch {
     return base
@@ -275,8 +297,12 @@ export function toggleStar(sid: string) {
   })
 }
 
-export function rateSentence(sid: string, rating: Rating) {
-  update((s) => putProg(s, sid, applyRating(s.prog[sid], rating, dayNumber(), Date.now())))
+export function rateSentence(sid: string, rating: Rating, unitId = '') {
+  update((s) => {
+    const next = putProg(s, sid, applyRating(s.prog[sid], rating, dayNumber(), Date.now()))
+    // 테스트로 답한 문장도 그날 연습한 문장 수에 넣는다 (회독에는 넣지 않는다).
+    return recordDrill(next, { unitId, sid, seconds: 0, countLap: false }, dayNumber(), Date.now())
+  })
 }
 
 export function setSettings(patch: Partial<Settings>) {
@@ -285,6 +311,24 @@ export function setSettings(patch: Partial<Settings>) {
 
 export function setLast(src: Source) {
   update((s) => ({ ...s, last: src }))
+}
+
+/** 지금 듣는 자리를 적어 둔다. 앱을 닫았다 열어도 여기서 이어서 들을 수 있다. */
+export function setPosition(source: Source, sid: string) {
+  update((s) => (s.pos?.sid === sid && s.last === source ? s : { ...s, last: source, pos: { source, sid } }))
+}
+
+/** 문장 하나를 끝까지 연습했다는 것을 학습 기록에 더한다. */
+export function noteDrill(drill: { unitId: string; sid: string; seconds: number; countLap: boolean }) {
+  update((s) => recordDrill(s, drill, dayNumber(), Date.now()))
+}
+
+export function resetStats() {
+  update((s) => clearStats(s, Date.now()))
+}
+
+export function resetReview() {
+  update((s) => clearReview(s, Date.now()))
 }
 
 // ───────── 백업 ─────────

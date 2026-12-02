@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parsePairs } from '../src/lib/parse'
 import { applyRating, isDue, isLearned } from '../src/lib/srs'
-import { DEFAULT_SETTINGS, unitList, withToc } from '../src/lib/store'
+import { clearReview, clearStats, dayStats, recordDrill, streak, unitPasses } from '../src/lib/stats'
+import { DEFAULT_SETTINGS, migrateSettings, unitList, withToc } from '../src/lib/store'
 import { LECTURES, spokenParts } from '../src/lib/lecture'
 import { SEED } from '../src/lib/seed'
 import { TOC, TOC_ENTRIES } from '../src/lib/toc'
@@ -108,6 +109,9 @@ describe('book table of contents', () => {
     settings: { ...DEFAULT_SETTINGS },
     sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
     last: null,
+    pos: null,
+    device: 'testdv',
+    laps: {},
   })
 
   it('lists units 1 to 142 in order across 16 sections', () => {
@@ -177,6 +181,9 @@ describe('built-in example sentences', () => {
       settings: { ...DEFAULT_SETTINGS },
       sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
       last: null,
+      pos: null,
+      device: 'testdv',
+      laps: {},
     })
     expect(start.units.g002.sentences).toHaveLength(20)
     expect(start.units.g002.title).toBe('Unit 2 · Simple Present (I do)')
@@ -213,5 +220,83 @@ describe('unit lectures', () => {
         }
       }
     }
+  })
+})
+
+describe('study records', () => {
+  const start = (): State =>
+    withToc({
+      units: {},
+      prog: {},
+      settings: { ...DEFAULT_SETTINGS },
+      sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
+      last: null,
+      pos: null,
+      device: 'phone1',
+      laps: {},
+    })
+  const drill = (s: State, unitId: string, sid: string, day: number, seconds = 12) =>
+    recordDrill(s, { unitId, sid, seconds, countLap: true }, day, day * 1000)
+
+  it('adds each practiced sentence to the day, capping a runaway duration', () => {
+    let s = drill(start(), 'g001', 'g001-01', 100, 10)
+    s = drill(s, 'g001', 'g001-02', 100, 5000)
+    s = drill(s, 'g002', 'g002-01', 101, 8)
+    const days = dayStats(s)
+    expect(days.get(100)).toEqual({ day: 100, sentences: 2, seconds: 100 })
+    expect(days.get(101)).toEqual({ day: 101, sentences: 1, seconds: 8 })
+  })
+
+  it('counts a pass only when every sentence of the unit has been heard, in any order, across days', () => {
+    let s = start()
+    const ids = s.units.g001.sentences.map((x) => x.id)
+    for (const sid of ids.slice(5)) s = drill(s, 'g001', sid, 100)
+    s = drill(s, 'g001', ids[7], 100) // 같은 문장을 또 들어도 회독은 늘지 않는다
+    expect(unitPasses(s).get('g001')).toBeUndefined()
+    expect(s.laps.g001).toHaveLength(15)
+    for (const sid of ids.slice(0, 5).reverse()) s = drill(s, 'g001', sid, 101)
+    expect(unitPasses(s).get('g001')).toBe(1)
+    expect(s.laps.g001).toBeUndefined() // 다음 회독은 처음부터 다시 센다
+    for (const sid of ids) s = drill(s, 'g001', sid, 102)
+    expect(unitPasses(s).get('g001')).toBe(2)
+  })
+
+  it('adds up what each device recorded instead of overwriting', () => {
+    let phone = drill(start(), 'g001', 'g001-01', 100)
+    let pc: State = { ...start(), device: 'pc0001' }
+    pc = drill(pc, 'g001', 'g001-02', 100)
+    const merged: State = { ...phone, prog: { ...phone.prog, ...pc.prog } }
+    expect(dayStats(merged).get(100)?.sentences).toBe(2)
+    expect(Object.keys(phone.prog)).not.toEqual(Object.keys(pc.prog))
+    phone = drill(phone, 'g001', 'g001-03', 100)
+    expect(phone.sync.dirtyProg).toEqual(['d:100:phone1'])
+  })
+
+  it('counts consecutive days up to today, or up to yesterday if today is not done yet', () => {
+    let s = start()
+    for (const day of [95, 97, 98, 99]) s = drill(s, 'g001', 'g001-01', day)
+    expect(streak(dayStats(s), 99)).toBe(3)
+    expect(streak(dayStats(s), 100)).toBe(3)
+    expect(streak(dayStats(s), 101)).toBe(0)
+  })
+
+  it('clears study records and review data separately', () => {
+    let s = start()
+    for (const x of s.units.g001.sentences) s = drill(s, 'g001', x.id, 100)
+    s = { ...s, prog: { ...s.prog, 'g001-01': { star: true, box: 3, due: 120, updatedAt: 5 } } }
+    const noStats = clearStats(s, 999)
+    expect(dayStats(noStats).size).toBe(0)
+    expect(unitPasses(noStats).size).toBe(0)
+    expect(noStats.prog['g001-01'].star).toBe(true)
+    expect(noStats.sync.dirtyProg).toContain('d:100:phone1') // 0 으로 덮어쓴 것이 다른 기기에도 전해져야 한다
+    const noReview = clearReview(s, 999)
+    expect(noReview.prog['g001-01']).toEqual({ star: false, box: 0, due: 0, updatedAt: 999 })
+    expect(unitPasses(noReview).get('g001')).toBe(1)
+  })
+
+  it('moves an older saved setting to "next unit" once, then respects later choices', () => {
+    expect(migrateSettings({ afterEnd: 'loop' }).afterEnd).toBe('next')
+    expect(migrateSettings({ afterEnd: 'loop', version: 2 }).afterEnd).toBe('loop')
+    expect(migrateSettings(undefined).afterEnd).toBe('next')
   })
 })

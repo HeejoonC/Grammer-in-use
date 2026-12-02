@@ -98,7 +98,7 @@ export function Test({ source }: { source: Source }) {
     // 같은 문장이 다시 나와도 복습 일정에는 첫 답만 반영한다.
     if (!rated.current.has(row.s.id)) {
       rated.current.add(row.s.id)
-      rateSentence(row.s.id, rating)
+      rateSentence(row.s.id, rating, row.unit.id)
       setTally((t) => ({ ...t, [rating]: t[rating] + 1 }))
     }
     if (rating === 'again') setQueue((q) => [...q, row])

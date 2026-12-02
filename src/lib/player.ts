@@ -1,6 +1,15 @@
 import { useSyncExternalStore } from 'react'
 import { lectureFor, spokenParts } from './lecture'
-import { getState, rowsFor, setLast, subscribe as subscribeStore, unitList, type Row } from './store'
+import {
+  getState,
+  noteDrill,
+  rowsFor,
+  setLast,
+  setPosition,
+  subscribe as subscribeStore,
+  unitList,
+  type Row,
+} from './store'
 import { TtsError, builtinSupported, getAudio, googleEnabled, langCode, pickBuiltinVoice, prefetch } from './tts'
 import type { Lang, Settings, Source } from './types'
 import { clamp, shuffled } from './util'
@@ -28,7 +37,9 @@ let ps: PlayerState = { status: 'idle', source: null, queue: [], index: 0, phase
 const listeners = new Set<() => void>()
 
 function set(patch: Partial<PlayerState>) {
+  const before = ps.status
   ps = { ...ps, ...patch }
+  if (ps.status !== before) syncKeepAlive()
   listeners.forEach((l) => l())
   void syncWakeLock()
 }
@@ -55,10 +66,66 @@ let gen = 0
 let mode: 'audio' | 'builtin' | null = null
 let endCurrent: (() => void) | null = null
 let pausedFlag = false
+let pausedAt = 0
+let pausedMs = 0
 let resumeWaiters: (() => void)[] = []
 let redoBuiltin = false
-let keepAliveUrl: string | null = null
 const noticed = new Set<string>()
+
+/**
+ * 화면이 꺼져도 계속 재생되게 하는 바탕 트랙.
+ *
+ * 문장 음성은 2~3초짜리 짧은 조각이라, 폰 브라우저가 '음악을 재생 중인 앱'으로 쳐 주지 않고
+ * 화면이 꺼지면 페이지를 재워 버릴 수 있다. 그래서 재생하는 동안 30초짜리 트랙을 계속 돌려
+ * 재생 중인 미디어로 유지한다. 트랙 내용은 사람 귀에 들리지 않는 아주 작은 저음(30Hz)이다.
+ */
+let keep: HTMLAudioElement | null = null
+
+function hum(sec: number): Blob {
+  const rate = 4000
+  const n = sec * rate
+  const buf = new ArrayBuffer(44 + n * 2)
+  const v = new DataView(buf)
+  const str = (o: number, t: string) => {
+    for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i))
+  }
+  str(0, 'RIFF')
+  v.setUint32(4, 36 + n * 2, true)
+  str(8, 'WAVE')
+  str(12, 'fmt ')
+  v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true)
+  v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true)
+  v.setUint32(28, rate * 2, true)
+  v.setUint16(32, 2, true)
+  v.setUint16(34, 16, true)
+  str(36, 'data')
+  v.setUint32(40, n * 2, true)
+  // 30Hz 는 30초 동안 정확히 900번 진동하므로 반복 지점에서 끊기는 소리가 나지 않는다.
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(24 * Math.sin((2 * Math.PI * 30 * i) / rate)), true)
+  return new Blob([buf], { type: 'audio/wav' })
+}
+
+function syncKeepAlive() {
+  if (typeof Audio === 'undefined') return
+  if (ps.status === 'playing') {
+    if (!keep) {
+      keep = new Audio(URL.createObjectURL(hum(30)))
+      keep.loop = true
+      // 전화가 오거나 다른 앱이 소리를 가져가면 브라우저가 트랙을 멈춘다. 그때 앱 상태도 같이 맞춘다.
+      keep.addEventListener('pause', () => {
+        if (ps.status === 'playing' && !pausedFlag) pause()
+      })
+      keep.addEventListener('play', () => {
+        if (ps.status === 'paused') resume()
+      })
+    }
+    keep.play().catch(() => {})
+  } else {
+    keep?.pause()
+  }
+}
 
 function el(): HTMLAudioElement {
   if (!audio) {
@@ -217,13 +284,7 @@ async function speak(text: string, lang: Lang, my: number): Promise<void> {
     await untilResumed(my)
     if (gen !== my) return
     redoBuiltin = false
-    // 내장 음성이 말하는 동안에도 미디어 재생 상태를 유지해 화면이 꺼져도 멈추지 않게 한다.
-    const a = el()
-    a.loop = true
-    a.src = keepAliveUrl ??= URL.createObjectURL(silence(5))
-    a.play().catch(() => {})
     await speakBuiltin(text, lang, rate)
-    a.loop = false
     if (gen !== my || !redoBuiltin) return
   }
 }
@@ -270,6 +331,16 @@ function prefetchAround() {
   }
 }
 
+const unitAdvanceListeners = new Set<(from: string, to: string) => void>()
+
+/** 유닛이 끝나 다음 유닛으로 자동으로 넘어갈 때 알려 준다 (화면도 같이 넘기는 데 쓴다). */
+export function onUnitAdvance(fn: (from: string, to: string) => void) {
+  unitAdvanceListeners.add(fn)
+  return () => {
+    unitAdvanceListeners.delete(fn)
+  }
+}
+
 /** 다음 문장으로 넘어간다. 목록이 끝났으면 설정에 따라 반복·다음 유닛·정지. */
 function advance(): boolean {
   if (ps.index + 1 < ps.queue.length) {
@@ -293,6 +364,7 @@ function advance(): boolean {
       const source: Source = { kind: 'unit', unitId: next.id }
       setLast(source)
       set({ source, queue: buildQueue(source), index: 0, phase: null })
+      unitAdvanceListeners.forEach((fn) => fn(src.unitId, next.id))
       return true
     }
   }
@@ -312,6 +384,9 @@ async function run(my: number) {
     misses = 0
     prefetchAround()
     updateMediaSession(row)
+    if (ps.source) setPosition(ps.source, row.s.id)
+    const startedAt = Date.now()
+    pausedMs = 0
     for (const step of STEPS[getState().settings.order]) {
       await untilResumed(my)
       if (gen !== my) return
@@ -327,6 +402,12 @@ async function run(my: number) {
       }
       if (gen !== my) return
     }
+    noteDrill({
+      unitId: row.unit.id,
+      sid: row.s.id,
+      seconds: (Date.now() - startedAt - pausedMs) / 1000,
+      countLap: true,
+    })
     if (!advance()) return
   }
 }
@@ -413,6 +494,7 @@ export function play(source: Source, startSid?: string) {
 export function pause() {
   if (ps.status !== 'playing') return
   pausedFlag = true
+  pausedAt = Date.now()
   if (mode === 'builtin') {
     redoBuiltin = true
     endCurrent?.()
@@ -425,6 +507,7 @@ export function pause() {
 export function resume() {
   if (ps.status !== 'paused') return
   pausedFlag = false
+  pausedMs += Date.now() - pausedAt
   const waiters = resumeWaiters
   resumeWaiters = []
   waiters.forEach((w) => w())
@@ -549,3 +632,22 @@ if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => void syncWakeLock())
   subscribeStore(() => void syncWakeLock())
 }
+
+// ───────── 지난번에 듣던 자리 불러오기 ─────────
+
+/** 앱을 열면 마지막으로 듣던 목록과 문장을 미리 걸어 둔다. 재생 버튼을 누르면 거기서 이어진다. */
+function restorePosition() {
+  const pos = getState().pos
+  if (!pos || ps.queue.length) return
+  let queue = buildQueue(pos.source)
+  if (!queue.length) return
+  let index = queue.findIndex((q) => q.sid === pos.sid)
+  if (index < 0) index = 0
+  else if (getState().settings.shuffle) {
+    queue = [queue[index], ...queue.slice(0, index), ...queue.slice(index + 1)]
+    index = 0
+  }
+  ps = { ...ps, source: pos.source, queue, index }
+}
+
+if (typeof window !== 'undefined') restorePosition()

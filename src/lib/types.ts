@@ -58,6 +58,10 @@ export interface Settings {
   keepAwake: boolean
   fontScale: number
   theme: 'auto' | 'light' | 'dark'
+  /** 유닛마다 몇 번 도는 것을 목표로 하는지 (회독 목표) */
+  goalPasses: number
+  /** 설정 형식 버전. 기본값이 바뀔 때 예전 값을 한 번 옮기는 데 쓴다. */
+  version: number
 }
 
 export type Source =
@@ -77,8 +81,15 @@ export interface SyncMeta {
 
 export interface State {
   units: Record<string, Unit>
+  /** 문장별 학습 기록. 날짜별·유닛별 학습 기록도 특별한 이름으로 함께 들어 있다 (stats.ts). */
   prog: Record<string, Prog>
   settings: Settings
   sync: SyncMeta
   last: Source | null
+  /** 마지막으로 듣던 자리. 다음에 앱을 열면 여기서 이어서 듣는다. */
+  pos: { source: Source; sid: string } | null
+  /** 이 기기의 이름표. 학습 기록을 기기별로 따로 적는 데 쓴다. */
+  device: string
+  /** 유닛별로 이번 회독에서 이미 들은 문장 */
+  laps: Record<string, string[]>
 }

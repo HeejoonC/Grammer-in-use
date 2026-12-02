@@ -8,6 +8,7 @@ export type Route =
   | { name: 'test'; target: 'review' | 'starred' | 'unit'; unitId?: string }
   | { name: 'add'; unitId?: string }
   | { name: 'settings' }
+  | { name: 'records' }
 
 export interface Location {
   route: Route
@@ -26,6 +27,7 @@ function parse(hash: string): Location {
   else if (a === 'test' && b === 'unit' && c) route = { name: 'test', target: 'unit', unitId: c }
   else if (a === 'add') route = { name: 'add', unitId: b || undefined }
   else if (a === 'settings') route = { name: 'settings' }
+  else if (a === 'records') route = { name: 'records' }
   return { route, sheet }
 }
 

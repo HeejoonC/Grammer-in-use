@@ -2,12 +2,13 @@ import { useEffect } from 'react'
 import { MiniPlayer } from './components/MiniPlayer'
 import { PlayerSheet } from './components/PlayerSheet'
 import { toast, ToastHost } from './components/ui'
-import { clearNotice, usePlayer } from './lib/player'
+import { clearNotice, onUnitAdvance, usePlayer } from './lib/player'
 import { go, useLocation } from './lib/router'
 import { useAppState } from './lib/store'
 import { initSync, linkCode, normalizeCode, syncAvailable } from './lib/sync'
 import { AddUnit } from './screens/AddUnit'
 import { Home } from './screens/Home'
+import { Records } from './screens/Records'
 import { SentenceList } from './screens/SentenceList'
 import { Settings } from './screens/Settings'
 import { Test } from './screens/Test'
@@ -45,6 +46,17 @@ export function App() {
     else root.dataset.theme = theme
     root.style.setProperty('--fs', String(fontScale))
   }, [theme, fontScale])
+
+  // 유닛이 끝나 다음 유닛으로 넘어갈 때, 그 유닛 화면을 보고 있었다면 화면도 같이 넘긴다.
+  useEffect(
+    () =>
+      onUnitAdvance((from, to) => {
+        if (window.location.hash.split('~')[0] === `#/unit/${encodeURIComponent(from)}`) {
+          go(`unit/${encodeURIComponent(to)}`, true)
+        }
+      }),
+    [],
+  )
 
   useEffect(() => {
     if (!notice) return
@@ -86,6 +98,9 @@ export function App() {
     case 'settings':
       showPlayer = false
       screen = <Settings />
+      break
+    case 'records':
+      screen = <Records />
       break
     default:
       screen = <Home />

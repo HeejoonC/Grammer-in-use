@@ -1,8 +1,10 @@
 import { IconChevron, IconGear, IconPlus, IconStar } from '../components/Icons'
+import { ResumeCard } from '../components/ResumeCard'
 import { toast } from '../components/ui'
 import { usePlayer } from '../lib/player'
 import { go } from '../lib/router'
 import { isDue, isLearned } from '../lib/srs'
+import { dayStats, formatDuration, streak, unitPasses } from '../lib/stats'
 import { allRows, setSettings, unitList, useAppState } from '../lib/store'
 import { TOC, tocEntry } from '../lib/toc'
 import type { Prog, Unit } from '../lib/types'
@@ -17,7 +19,17 @@ interface Group {
   units: Unit[]
 }
 
-function UnitRow({ unit, prog, playing }: { unit: Unit; prog: Record<string, Prog>; playing: boolean }) {
+function UnitRow({
+  unit,
+  prog,
+  playing,
+  passes,
+}: {
+  unit: Unit
+  prog: Record<string, Prog>
+  playing: boolean
+  passes: number
+}) {
   const entry = tocEntry(unit.id)
   const total = unit.sentences.length
   const learned = unit.sentences.filter((x) => isLearned(prog[x.id])).length
@@ -33,6 +45,7 @@ function UnitRow({ unit, prog, playing }: { unit: Unit; prog: Record<string, Pro
           <span className="unit-title">{title || '(제목 없음)'}</span>
           <span className="unit-meta">
             {total === 0 ? '문장 없음' : `${total}문장`}
+            {passes > 0 && ` · ${passes}회독`}
             {tested && ` · 익힘 ${learned}/${total}`}
             {playing && <b> · 재생 중</b>}
           </span>
@@ -57,6 +70,9 @@ export function Home() {
   const due = rows.filter((r) => isDue(st.prog[r.s.id], today)).length
   const starred = rows.filter((r) => st.prog[r.s.id]?.star).length
   const playingUnit = p.status !== 'idle' ? p.queue[p.index]?.unitId : undefined
+  const days = dayStats(st)
+  const passes = unitPasses(st)
+  const todayStat = days.get(today) ?? { day: today, sentences: 0, seconds: 0 }
 
   const groups: Group[] = TOC.map((sec) => ({
     id: sec.id,
@@ -90,6 +106,10 @@ export function Home() {
         </div>
       </header>
 
+      <div className="resume-wrap">
+        <ResumeCard />
+      </div>
+
       <div className="quick">
         <button
           className={due ? 'quick-card due' : 'quick-card'}
@@ -111,6 +131,14 @@ export function Home() {
           </span>
         </button>
       </div>
+
+      <button className="row-link" onClick={() => go('records')}>
+        <span>학습 기록</span>
+        <span className="row-link-meta">
+          오늘 {todayStat.sentences}문장 · {formatDuration(todayStat.seconds)} · 연속 {streak(days, today)}일{' '}
+          <IconChevron size={18} />
+        </span>
+      </button>
 
       <button className="row-link" onClick={() => go('all')}>
         <span>전체 문장 이어 듣기</span>
@@ -145,7 +173,13 @@ export function Home() {
             {isOpen && (
               <ul className="unit-list">
                 {g.units.map((u) => (
-                  <UnitRow key={u.id} unit={u} prog={st.prog} playing={u.id === playingUnit} />
+                  <UnitRow
+                    key={u.id}
+                    unit={u}
+                    prog={st.prog}
+                    playing={u.id === playingUnit}
+                    passes={passes.get(u.id) ?? 0}
+                  />
                 ))}
               </ul>
             )}

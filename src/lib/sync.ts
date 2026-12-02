@@ -1,3 +1,4 @@
+import { isStatKey } from './stats'
 import { getState, subscribe, update, withToc } from './store'
 import type { Prog, Unit } from './types'
 
@@ -154,11 +155,14 @@ export function initSync() {
     if (sig === seen) return
     seen = sig
     clearTimeout(timer)
-    timer = setTimeout(() => void syncNow(), 2500)
+    // 유닛을 고치거나 별표를 누른 것은 바로 올리고, 재생하면서 쌓이는 학습 기록만 바뀐 경우에는
+    // 문장마다 서버에 가지 않도록 1분에 한 번만 올린다.
+    const onlyStats = !dirtyUnits.length && dirtyProg.every(isStatKey)
+    const sinceLast = Date.now() - getState().sync.lastSyncAt
+    timer = setTimeout(() => void syncNow(), onlyStats ? Math.max(2500, 60000 - sinceLast) : 2500)
   })
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') void syncNow()
-  })
+  // 앱으로 돌아올 때 받아 오고, 앱을 떠날 때 남은 기록을 올린다.
+  document.addEventListener('visibilitychange', () => void syncNow())
   window.addEventListener('online', () => void syncNow())
   setInterval(() => {
     if (document.visibilityState === 'visible') void syncNow()
