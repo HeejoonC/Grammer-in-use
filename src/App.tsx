@@ -34,6 +34,9 @@ export function App() {
   useEffect(() => {
     handleSyncLink()
     initSync()
+    // 앱이 이미 열려 있는 상태에서 연결 링크를 열어도 처리되게 한다.
+    window.addEventListener('hashchange', handleSyncLink)
+    return () => window.removeEventListener('hashchange', handleSyncLink)
   }, [])
 
   useEffect(() => {
