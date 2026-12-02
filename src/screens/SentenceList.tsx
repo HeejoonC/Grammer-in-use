@@ -13,6 +13,7 @@ import {
   toggleStar,
   useAppState,
 } from '../lib/store'
+import { isTocUnit } from '../lib/toc'
 import type { Sentence, Source, Unit } from '../lib/types'
 import { uid } from '../lib/util'
 
@@ -85,14 +86,26 @@ export function SentenceList({ source }: { source: Source }) {
         <span className="toolbar-count">{rows.length}문장</span>
       </div>
 
-      {rows.length === 0 && (
+      {rows.length === 0 && !unit && (
         <p className="empty">
           {source.kind === 'starred'
             ? '별표한 문장이 없습니다. 문장 오른쪽의 별을 누르면 여기에 모입니다.'
-            : unit
-              ? '문장이 없습니다. 오른쪽 위 ‘편집’에서 추가하세요.'
-              : '문장이 없습니다.'}
+            : '문장이 없습니다. 유닛에 문장을 넣으면 여기에 모입니다.'}
         </p>
+      )}
+      {rows.length === 0 && unit && (
+        <div className="empty-unit">
+          <p>아직 문장이 없습니다.</p>
+          <p className="hint">
+            이 유닛에서 익히고 싶은 문장을 넣어 보세요. ChatGPT·Claude에 보낼 프롬프트를 만들어 드립니다.
+          </p>
+          <button className="btn primary wide" onClick={() => go(`add/${encodeURIComponent(unit.id)}`)}>
+            문장 채우기
+          </button>
+          <button className="btn outline wide" onClick={() => setEditing(true)}>
+            직접 입력하기
+          </button>
+        </div>
       )}
 
       <ul className="sent-list">
@@ -247,18 +260,23 @@ function UnitEditor({ unit, onDone }: { unit: Unit; onDone: () => void }) {
           </button>
         </div>
 
-        <h2 className="section-title flush">유닛 관리</h2>
-        <div className="btn-row">
-          <button className="btn outline" onClick={() => moveUnit(unit.id, -1)}>
-            <IconUp size={18} /> 목록에서 위로
-          </button>
-          <button className="btn outline" onClick={() => moveUnit(unit.id, 1)}>
-            <IconDown size={18} /> 목록에서 아래로
-          </button>
-        </div>
-        <button className="btn danger wide" onClick={remove}>
-          <IconTrash size={18} /> 유닛 삭제
-        </button>
+        {/* 책 목차의 유닛은 자리와 번호가 정해져 있어 옮기거나 지우지 않는다. */}
+        {!isTocUnit(unit.id) && (
+          <>
+            <h2 className="section-title flush">유닛 관리</h2>
+            <div className="btn-row">
+              <button className="btn outline" onClick={() => moveUnit(unit.id, -1)}>
+                <IconUp size={18} /> 목록에서 위로
+              </button>
+              <button className="btn outline" onClick={() => moveUnit(unit.id, 1)}>
+                <IconDown size={18} /> 목록에서 아래로
+              </button>
+            </div>
+            <button className="btn danger wide" onClick={remove}>
+              <IconTrash size={18} /> 유닛 삭제
+            </button>
+          </>
+        )}
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { applyRating, emptyProg, isDue } from './srs'
+import { TOC_ENTRIES, isTocUnit, tocEntry, tocTitle } from './toc'
 import type { Prog, Rating, Sentence, Settings, Source, State, Unit } from './types'
 import { dayNumber, uid } from './util'
 
@@ -24,57 +25,78 @@ export const DEFAULT_SETTINGS: Settings = {
   builtinVoiceEn: '',
   builtinVoiceKo: '',
   hideEn: false,
+  openSections: null,
   keepAwake: false,
   fontScale: 1,
   theme: 'auto',
 }
 
-/** 처음 열었을 때 보이는 샘플. updatedAt 0 이라 동기화하면 항상 다른 기기 내용이 이긴다. */
-const SAMPLE_UNITS: Unit[] = [
-  {
-    id: 'u1',
-    title: 'Unit 1 · Present Continuous (현재진행형)',
-    order: 1,
-    updatedAt: 0,
-    sentences: [
-      { id: '1a', ko: '나는 지금 영어를 공부하고 있어요.', en: 'I am studying English now.' },
-      { id: '1b', ko: '그녀는 음악을 듣고 있어요.', en: 'She is listening to music.' },
-      { id: '1c', ko: '비가 오고 있어요.', en: 'It is raining.' },
-      { id: '1d', ko: '그들은 공원에서 달리고 있어요.', en: 'They are running in the park.' },
-    ],
-  },
-  {
-    id: 'u2',
-    title: 'Unit 2 · Simple Past (단순과거)',
-    order: 2,
-    updatedAt: 0,
-    sentences: [
-      { id: '2a', ko: '나는 어제 영화를 봤어요.', en: 'I watched a movie yesterday.' },
-      { id: '2b', ko: '그는 아침을 먹었어요.', en: 'He ate breakfast.' },
-      { id: '2c', ko: '우리는 파티에 갔어요.', en: 'We went to the party.' },
-    ],
-  },
-  {
-    id: 'u3',
-    title: 'Unit 3 · Will / Going to (미래)',
-    order: 3,
-    updatedAt: 0,
-    sentences: [
-      { id: '3a', ko: '나는 내일 친구를 만날 거예요.', en: 'I will meet my friend tomorrow.' },
-      { id: '3b', ko: '그녀는 의사가 될 거예요.', en: 'She is going to be a doctor.' },
-      { id: '3c', ko: '날씨가 맑을 거예요.', en: 'It will be sunny.' },
-    ],
-  },
-]
+/** 처음부터 들어 있는 예시 문장. 책 목차의 해당 유닛에 넣어 둔다. */
+const SAMPLE_SENTENCES: Record<string, Sentence[]> = {
+  g001: [
+    { id: '1a', ko: '나는 지금 영어를 공부하고 있어요.', en: 'I am studying English now.' },
+    { id: '1b', ko: '그녀는 음악을 듣고 있어요.', en: 'She is listening to music.' },
+    { id: '1c', ko: '비가 오고 있어요.', en: 'It is raining.' },
+    { id: '1d', ko: '그들은 공원에서 달리고 있어요.', en: 'They are running in the park.' },
+  ],
+  g005: [
+    { id: '2a', ko: '나는 어제 영화를 봤어요.', en: 'I watched a movie yesterday.' },
+    { id: '2b', ko: '그는 아침을 먹었어요.', en: 'He ate breakfast.' },
+    { id: '2c', ko: '우리는 파티에 갔어요.', en: 'We went to the party.' },
+  ],
+  g022: [
+    { id: '3a', ko: '나는 내일 친구를 만날 거예요.', en: 'I will meet my friend tomorrow.' },
+    { id: '3b', ko: '그녀는 의사가 될 거예요.', en: 'She is going to be a doctor.' },
+    { id: '3c', ko: '날씨가 맑을 거예요.', en: 'It will be sunny.' },
+  ],
+}
+
+/** 목차를 넣기 전 버전에 있던 샘플 유닛 */
+const LEGACY_SAMPLE_IDS = ['u1', 'u2', 'u3']
+
+/**
+ * 책 목차의 유닛 142개가 항상 있도록 채운다.
+ * - 아직 손대지 않은 유닛(updatedAt 0)은 모든 기기에서 내용이 같으므로 동기화로 올리지 않는다.
+ * - 예전 샘플 유닛은 손대지 않았으면 지운다. 고친 적이 있으면 '내가 만든 유닛'으로 남는다.
+ */
+export function withToc(s: State): State {
+  const units = { ...s.units }
+  let dirtyUnits = s.sync.dirtyUnits
+  let changed = false
+
+  for (const e of TOC_ENTRIES) {
+    const title = tocTitle(e.num, e.title)
+    const prev = units[e.id]
+    if (!prev) {
+      units[e.id] = { id: e.id, title, order: e.num, updatedAt: 0, sentences: SAMPLE_SENTENCES[e.id] ?? [] }
+      changed = true
+    } else if (prev.updatedAt === 0 && (prev.title !== title || prev.order !== e.num)) {
+      units[e.id] = { ...prev, title, order: e.num }
+      changed = true
+    }
+  }
+
+  for (const id of LEGACY_SAMPLE_IDS) {
+    const prev = units[id]
+    if (prev && !prev.deleted && prev.updatedAt === 0) {
+      // updatedAt 1: 손대지 않은 샘플(0)보다는 새롭고, 다른 기기에서 실제로 고친 내용보다는 오래된 값
+      units[id] = { ...prev, sentences: [], deleted: true, updatedAt: 1 }
+      if (!dirtyUnits.includes(id)) dirtyUnits = [...dirtyUnits, id]
+      changed = true
+    }
+  }
+
+  return changed ? { ...s, units, sync: { ...s.sync, dirtyUnits } } : s
+}
 
 function initialState(): State {
-  return {
-    units: Object.fromEntries(SAMPLE_UNITS.map((u) => [u.id, u])),
+  return withToc({
+    units: {},
     prog: {},
     settings: { ...DEFAULT_SETTINGS },
     sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
     last: null,
-  }
+  })
 }
 
 function load(): State {
@@ -83,13 +105,13 @@ function load(): State {
     const raw = localStorage.getItem(KEY)
     if (!raw) return base
     const saved = JSON.parse(raw) as Partial<State>
-    return {
-      units: saved.units ?? base.units,
+    return withToc({
+      units: saved.units ?? {},
       prog: saved.prog ?? {},
       settings: { ...DEFAULT_SETTINGS, ...saved.settings },
       sync: { ...base.sync, ...saved.sync },
       last: saved.last ?? null,
-    }
+    })
   } catch {
     return base
   }
@@ -135,10 +157,13 @@ export const useAppState = (): State => useSyncExternalStore(subscribe, getState
 
 // ───────── 조회 ─────────
 
+/** 책 유닛은 번호 순서대로 앞에, 내가 만든 유닛은 그 뒤에 만든 순서대로 */
+const rank = (u: Unit) => tocEntry(u.id)?.num ?? 1000 + u.order
+
 export function unitList(s: State): Unit[] {
   return Object.values(s.units)
     .filter((u) => !u.deleted)
-    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title))
 }
 
 export interface Row {
@@ -194,7 +219,7 @@ function putProg(s: State, sid: string, p: Prog): State {
 export function createUnit(title: string, pairs: { ko: string; en: string }[]): string {
   const id = uid('u')
   update((s) => {
-    const maxOrder = Math.max(0, ...unitList(s).map((u) => u.order))
+    const maxOrder = Math.max(TOC_ENTRIES.length, ...unitList(s).map((u) => u.order))
     return putUnit(s, {
       id,
       title: title.trim(),
@@ -229,7 +254,7 @@ export function appendSentences(id: string, pairs: { ko: string; en: string }[])
 
 export function moveUnit(id: string, dir: -1 | 1) {
   update((s) => {
-    const list = unitList(s)
+    const list = unitList(s).filter((u) => !isTocUnit(u.id))
     const i = list.findIndex((u) => u.id === id)
     const j = i + dir
     if (i < 0 || j < 0 || j >= list.length) return s
@@ -270,7 +295,9 @@ export function setLast(src: Source) {
 // ───────── 백업 ─────────
 
 export function exportBackup(): string {
-  return JSON.stringify({ app: 'giu', version: 3, units: unitList(state), prog: state.prog }, null, 2)
+  // 비어 있는 책 유닛은 어느 기기에나 있으므로 백업에는 내용이 있는 유닛만 담는다.
+  const units = unitList(state).filter((u) => u.sentences.length > 0 || !isTocUnit(u.id))
+  return JSON.stringify({ app: 'giu', version: 3, units, prog: state.prog }, null, 2)
 }
 
 /** 백업 파일의 유닛·학습 기록을 지금 데이터에 합친다. 같은 유닛은 백업 내용으로 바뀐다. */

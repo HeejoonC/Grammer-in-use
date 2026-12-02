@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { parsePairs } from '../src/lib/parse'
 import { applyRating, isDue, isLearned } from '../src/lib/srs'
+import { DEFAULT_SETTINGS, unitList, withToc } from '../src/lib/store'
+import { TOC, TOC_ENTRIES } from '../src/lib/toc'
+import type { State } from '../src/lib/types'
 
 describe('parsePairs', () => {
   it('reads "english | korean" lines', () => {
@@ -93,5 +96,52 @@ describe('review schedule', () => {
   it('never treats an untested sentence as due', () => {
     expect(isDue(undefined, today)).toBe(false)
     expect(isDue({ star: true, box: 0, due: 0, updatedAt: 1 }, today)).toBe(false)
+  })
+})
+
+describe('book table of contents', () => {
+  const blank = (): State => ({
+    units: {},
+    prog: {},
+    settings: { ...DEFAULT_SETTINGS },
+    sync: { code: '', since: '', dirtyUnits: [], dirtyProg: [], lastSyncAt: 0, lastError: '' },
+    last: null,
+  })
+
+  it('lists units 1 to 142 in order across 16 sections', () => {
+    expect(TOC).toHaveLength(16)
+    expect(TOC_ENTRIES.map((e) => e.num)).toEqual(Array.from({ length: 142 }, (_, i) => i + 1))
+    expect(new Set(TOC_ENTRIES.map((e) => e.id)).size).toBe(142)
+    expect(TOC_ENTRIES[0]).toMatchObject({ id: 'g001', title: 'Present Continuous (I am doing)', sectionId: 's01' })
+    expect(TOC_ENTRIES[141]).toMatchObject({ id: 'g142', title: 'Phrasal Verbs 9: away/back', sectionId: 's16' })
+  })
+
+  it('fills a new install with every unit, in book order', () => {
+    const s = withToc(blank())
+    const list = unitList(s)
+    expect(list).toHaveLength(142)
+    expect(list[0].title).toBe('Unit 1 · Present Continuous (I am doing)')
+    expect(list[26].title).toBe('Unit 27 · must and can’t')
+    expect(list[0].sentences).toHaveLength(4)
+    expect(list[1].sentences).toHaveLength(0)
+    expect(s.sync.dirtyUnits).toEqual([])
+  })
+
+  it('removes untouched old samples but keeps edited units and custom units', () => {
+    const start = blank()
+    start.units = {
+      u1: { id: 'u1', title: 'Unit 1 · Present Continuous (현재진행형)', order: 1, updatedAt: 0, sentences: [{ id: '1a', ko: '가', en: 'A.' }] },
+      u2: { id: 'u2', title: '내가 고친 유닛', order: 2, updatedAt: 500, sentences: [{ id: 'x', ko: '나', en: 'B.' }] },
+      umine: { id: 'umine', title: '회화 표현', order: 4, updatedAt: 900, sentences: [] },
+      g007: { id: 'g007', title: 'Unit 7 · 내 메모', order: 7, updatedAt: 700, sentences: [{ id: 'y', ko: '다', en: 'C.' }] },
+    }
+    const s = withToc(start)
+    expect(s.units.u1).toMatchObject({ deleted: true, updatedAt: 1 })
+    expect(s.sync.dirtyUnits).toEqual(['u1'])
+    expect(s.units.g007.title).toBe('Unit 7 · 내 메모')
+    const list = unitList(s)
+    expect(list).toHaveLength(144)
+    expect(list.slice(-2).map((u) => u.title)).toEqual(['내가 고친 유닛', '회화 표현'])
+    expect(withToc(s)).toBe(s) // 다시 돌려도 바뀌는 것이 없다
   })
 })

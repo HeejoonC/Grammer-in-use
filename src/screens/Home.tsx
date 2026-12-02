@@ -3,8 +3,50 @@ import { toast } from '../components/ui'
 import { usePlayer } from '../lib/player'
 import { go } from '../lib/router'
 import { isDue, isLearned } from '../lib/srs'
-import { allRows, unitList, useAppState } from '../lib/store'
+import { allRows, setSettings, unitList, useAppState } from '../lib/store'
+import { TOC, tocEntry } from '../lib/toc'
+import type { Prog, Unit } from '../lib/types'
 import { dayNumber } from '../lib/util'
+
+const CUSTOM = 'custom'
+
+interface Group {
+  id: string
+  title: string
+  ko: string
+  units: Unit[]
+}
+
+function UnitRow({ unit, prog, playing }: { unit: Unit; prog: Record<string, Prog>; playing: boolean }) {
+  const entry = tocEntry(unit.id)
+  const total = unit.sentences.length
+  const learned = unit.sentences.filter((x) => isLearned(prog[x.id])).length
+  const tested = unit.sentences.some((x) => (prog[x.id]?.box ?? 0) > 0)
+  const title = entry ? unit.title.replace(/^Unit \d+ · /, '') : unit.title
+  const cls = ['unit-row', playing && 'playing', total === 0 && 'blank'].filter(Boolean).join(' ')
+
+  return (
+    <li>
+      <button className={cls} onClick={() => go(`unit/${encodeURIComponent(unit.id)}`)}>
+        {entry && <span className="unit-no">{entry.num}</span>}
+        <span className="unit-main">
+          <span className="unit-title">{title || '(제목 없음)'}</span>
+          <span className="unit-meta">
+            {total === 0 ? '문장 없음' : `${total}문장`}
+            {tested && ` · 익힘 ${learned}/${total}`}
+            {playing && <b> · 재생 중</b>}
+          </span>
+          {total > 0 && (
+            <span className="bar">
+              <span style={{ width: `${(learned / total) * 100}%` }} />
+            </span>
+          )}
+        </span>
+        <IconChevron size={20} />
+      </button>
+    </li>
+  )
+}
 
 export function Home() {
   const st = useAppState()
@@ -15,6 +57,25 @@ export function Home() {
   const due = rows.filter((r) => isDue(st.prog[r.s.id], today)).length
   const starred = rows.filter((r) => st.prog[r.s.id]?.star).length
   const playingUnit = p.status !== 'idle' ? p.queue[p.index]?.unitId : undefined
+
+  const groups: Group[] = TOC.map((sec) => ({
+    id: sec.id,
+    title: sec.title,
+    ko: sec.ko,
+    units: units.filter((u) => tocEntry(u.id)?.sectionId === sec.id),
+  }))
+  const custom = units.filter((u) => !tocEntry(u.id))
+  if (custom.length) groups.push({ id: CUSTOM, title: '내가 만든 유닛', ko: '', units: custom })
+
+  const filled = (g: Group) => g.units.filter((u) => u.sentences.length > 0).length
+  const bookUnits = units.length - custom.length
+  const bookFilled = units.filter((u) => tocEntry(u.id) && u.sentences.length > 0).length
+
+  // 따로 펼치거나 접은 적이 없으면, 문장이 들어 있는 영역만 펼쳐 둔다.
+  const auto = groups.filter((g) => filled(g) > 0 || g.id === CUSTOM).map((g) => g.id)
+  const open = st.settings.openSections ?? (auto.length ? auto : [TOC[0].id])
+  const toggle = (id: string) =>
+    setSettings({ openSections: open.includes(id) ? open.filter((x) => x !== id) : [...open, id] })
 
   return (
     <div className="screen">
@@ -57,40 +118,41 @@ export function Home() {
       </button>
 
       <h2 className="section-title">
-        유닛 <small>{units.length}</small>
+        Intermediate 목차{' '}
+        <small>
+          문장 넣은 유닛 {bookFilled}/{bookUnits}
+        </small>
       </h2>
-      <ul className="unit-list">
-        {units.map((u) => {
-          const learned = u.sentences.filter((x) => isLearned(st.prog[x.id])).length
-          const tested = u.sentences.filter((x) => (st.prog[x.id]?.box ?? 0) > 0).length
-          const pct = u.sentences.length ? (learned / u.sentences.length) * 100 : 0
-          return (
-            <li key={u.id}>
-              <button
-                className={u.id === playingUnit ? 'unit-row playing' : 'unit-row'}
-                onClick={() => go(`unit/${encodeURIComponent(u.id)}`)}
-              >
-                <span className="unit-main">
-                  <span className="unit-title">{u.title || '(제목 없음)'}</span>
-                  <span className="unit-meta">
-                    {u.sentences.length}문장
-                    {tested > 0 && ` · 익힘 ${learned}/${u.sentences.length}`}
-                    {u.id === playingUnit && <b> · 재생 중</b>}
-                  </span>
-                  <span className="bar">
-                    <span style={{ width: `${pct}%` }} />
-                  </span>
-                </span>
-                <IconChevron size={20} />
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-      {units.length === 0 && <p className="empty">유닛이 없습니다. 아래 버튼으로 첫 유닛을 만들어 보세요.</p>}
+
+      {groups.map((g) => {
+        const isOpen = open.includes(g.id)
+        return (
+          <section className="sec" key={g.id}>
+            <button className={isOpen ? 'sec-head open' : 'sec-head'} aria-expanded={isOpen} onClick={() => toggle(g.id)}>
+              <span className="sec-chev">
+                <IconChevron size={18} />
+              </span>
+              <span className="sec-title">
+                {g.title}
+                {g.ko && <small>{g.ko}</small>}
+              </span>
+              <span className="sec-count">
+                {filled(g)}/{g.units.length}
+              </span>
+            </button>
+            {isOpen && (
+              <ul className="unit-list">
+                {g.units.map((u) => (
+                  <UnitRow key={u.id} unit={u} prog={st.prog} playing={u.id === playingUnit} />
+                ))}
+              </ul>
+            )}
+          </section>
+        )
+      })}
 
       <button className="btn outline wide add-unit" onClick={() => go('add')}>
-        <IconPlus size={20} /> 유닛 추가
+        <IconPlus size={20} /> 목차에 없는 유닛 추가
       </button>
     </div>
   )

@@ -51,6 +51,8 @@ export interface Settings {
   builtinVoiceEn: string
   builtinVoiceKo: string
   hideEn: boolean
+  /** 홈에서 펼쳐 둔 영역. null 이면 문장이 있는 영역을 자동으로 펼친다. */
+  openSections: string[] | null
   keepAwake: boolean
   fontScale: number
   theme: 'auto' | 'light' | 'dark'

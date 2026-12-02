@@ -1,4 +1,4 @@
-import { getState, subscribe, update } from './store'
+import { getState, subscribe, update, withToc } from './store'
 import type { Prog, Unit } from './types'
 
 const BASE = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
@@ -86,7 +86,8 @@ export async function syncNow(): Promise<void> {
         const local = prog[sid]
         if (!local || p.updatedAt > local.updatedAt) prog[sid] = p
       }
-      return {
+      // 받은 내용에 예전 샘플 유닛이 섞여 있으면 여기서 다시 정리한다.
+      return withToc({
         ...s,
         units,
         prog,
@@ -100,7 +101,7 @@ export async function syncNow(): Promise<void> {
           lastSyncAt: Date.now(),
           lastError: '',
         },
-      }
+      })
     })
   } catch (e) {
     const msg = e instanceof Error ? e.message : '알 수 없는 오류'
@@ -122,7 +123,8 @@ export function linkCode(code: string) {
     sync: {
       code,
       since: '',
-      dirtyUnits: Object.keys(s.units),
+      // 손대지 않은 책 유닛(updatedAt 0)은 어느 기기에나 똑같이 있어 올릴 필요가 없다.
+      dirtyUnits: Object.keys(s.units).filter((id) => s.units[id].updatedAt > 0),
       dirtyProg: Object.keys(s.prog),
       lastSyncAt: 0,
       lastError: '',
